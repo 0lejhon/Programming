@@ -1,9 +1,10 @@
+using Programming.Model;
 using System;
 using System.Drawing;
-using System.Windows.Forms;
-using System.Reflection;
 using System.Linq;
-using Programming.Model;
+using System.Reflection;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace Programming
 {
@@ -16,15 +17,18 @@ namespace Programming
 
             _rectangles = new Model.Rectangle[5];
             Random random = new Random();
+            string[] colors = { "Red", "Orange", "Yellow", "Green", "LightBlue", "Blue", "Purple" };
             for (int i = 0; i < 5; i++)
             {
                 _rectangles[i] = new Model.Rectangle()
                 {
                     Length = random.Next(10, 200),
                     Width = random.Next(10, 150),
-                    Color = $"Color{i + 1}"
+                    Color = colors[random.Next(colors.Length)]
                 };
             }
+
+            RectanglesListBox.Items.AddRange(new object[] { "Rectangle 1", "Rectangle 2", "Rectangle 3", "Rectangle 4", "Rectangle 5" });
 
             _movies = new Movie[5];
             _movies[0] = new Movie { Title = "Dune: Part Two", DurationMinutes = 166, ReleaseYear = 2024, Genre = "Sci-Fi", Rating = 8.6 };
@@ -33,8 +37,6 @@ namespace Programming
             _movies[3] = new Movie { Title = "Wonka", DurationMinutes = 116, ReleaseYear = 2023, Genre = "Musical", Rating = 7.8 };
             _movies[4] = new Movie { Title = "The Holdovers", DurationMinutes = 133, ReleaseYear = 2023, Genre = "Drama", Rating = 8.5 };
 
-
-            RectanglesListBox.Items.AddRange(new object[] { "Rectangle 1", "Rectangle 2", "Rectangle 3", "Rectangle 4", "Rectangle 5" });
             MoviesListBox.Items.AddRange(new object[] { "Movie 1", "Movie 2", "Movie 3", "Movie 4", "Movie 5" });
         }
         private TabControl tabControl1;
