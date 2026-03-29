@@ -1,19 +1,21 @@
-﻿namespace Programming.Model
+﻿using System.Net.NetworkInformation;
+
+namespace Programming.Model
 {
     public class Rectangle
     {
         private double _length;
         private double _width;
         private string _color;
+        private int _id;
 
-
+        private static int _allRectanglesCount = 0;
         public double Length
         {
             get { return _length; }
             set
             {
-                if (value <= 0)
-                    throw new ArgumentException("Длина > 0");
+                Validator.AssertOnPositiveValue(value, "Length");
                 _length = value;
             }
         }
@@ -22,8 +24,7 @@
             get { return _width; }
             set
             {
-                if (value <= 0)
-                    throw new ArgumentException("Ширина > 0");
+                Validator.AssertOnPositiveValue(value, "Width");
                 _width = value;
             }
         }
@@ -32,13 +33,28 @@
             get; set;
         }
 
-        public Rectangle() { }
+        public Point2D Center { get; private set; }
+
+        public int Id
+        {
+            get { return _id; }
+        }
+
+        public static int AllRectanglesCount
+        {
+            get { return _allRectanglesCount; }
+        }
 
         public Rectangle(double length, double width, string color)
         {
+            _allRectanglesCount++;
+            _id = _allRectanglesCount;
+
             Length = length;
             Width = width;
             Color = color;
+
+            Center = new Point2D(Length / 2, Width / 2);
         }
     }
 }

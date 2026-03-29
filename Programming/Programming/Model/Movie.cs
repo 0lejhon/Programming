@@ -1,4 +1,6 @@
-﻿namespace Programming.Model
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Programming.Model
 {
     public class Movie
     {
@@ -15,8 +17,7 @@
            get { return _duration; }
             set
             {
-                if (value < 0)
-                    throw new ArgumentException("Длительность > 0");
+                Validator.AssertOnPositiveValue(value, "DurationMinutes");
                 _duration = value;
             }
         }
@@ -25,8 +26,7 @@
             get { return _releaseYear; }
             set
             {
-                if (value < 1900 && value > 2026)
-                    throw new ArgumentException("Год выпуска 1900-2026");
+                Validator.AssertValueInRange(value, 1900, 2026, "ReleaseYear");
                 _releaseYear = value;
             }
         }
@@ -36,8 +36,7 @@
             get { return _rating; }
             set
             {
-                if (value < 0 && value > 10)
-                    throw new ArgumentException("Рейтинг 0-10");
+                Validator.AssertValueInRange(value, 1, 10, "Rating");
                 _rating = value;
             }
         }

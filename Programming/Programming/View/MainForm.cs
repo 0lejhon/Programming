@@ -20,12 +20,11 @@ namespace Programming
             string[] colors = { "Red", "Orange", "Yellow", "Green", "LightBlue", "Blue", "Purple" };
             for (int i = 0; i < 5; i++)
             {
-                _rectangles[i] = new Model.Rectangle()
-                {
-                    Length = random.Next(10, 200),
-                    Width = random.Next(10, 150),
-                    Color = colors[random.Next(colors.Length)]
-                };
+                double length = random.Next(10, 250);
+                double width = random.Next(10, 150);
+                string color = colors[random.Next(colors.Length)];
+
+                _rectangles[i] = new Model.Rectangle(length, width, color);
             }
 
             RectanglesListBox.Items.AddRange(new object[] { "Rectangle 1", "Rectangle 2", "Rectangle 3", "Rectangle 4", "Rectangle 5" });
@@ -74,7 +73,6 @@ namespace Programming
         private GroupBox groupBox4;
         private ListBox MoviesListBox;
         private Button FindMovieBtn;
-        private TextBox YearTextBox;
         private Label label6;
         private TextBox DurationTextBox;
         private Label label7;
@@ -84,6 +82,13 @@ namespace Programming
         private Label label10;
         private TextBox GenreTextBox;
         private Label label9;
+        private TextBox CenterYTextBox;
+        private Label label11;
+        private TextBox CenterXTextBox;
+        private Label label12;
+        private TextBox YearTextBox;
+        private TextBox IdTextBox;
+        private Label label13;
         private Movie _currentMovie;
 
         private void InitializeComponent()
@@ -121,9 +126,15 @@ namespace Programming
             TitleTextBox = new TextBox();
             label8 = new Label();
             groupBox3 = new GroupBox();
+            IdTextBox = new TextBox();
+            CenterYTextBox = new TextBox();
+            label13 = new Label();
             RectanglesListBox = new ListBox();
+            label11 = new Label();
             FindRectangleBtn = new Button();
+            CenterXTextBox = new TextBox();
             ColorTextBox = new TextBox();
+            label12 = new Label();
             label5 = new Label();
             WidthTextBox = new TextBox();
             label4 = new Label();
@@ -346,7 +357,7 @@ namespace Programming
             groupBox4.Controls.Add(label8);
             groupBox4.Location = new Point(311, 6);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(297, 339);
+            groupBox4.Size = new Size(297, 446);
             groupBox4.TabIndex = 9;
             groupBox4.TabStop = false;
             groupBox4.Text = "Movies";
@@ -390,14 +401,14 @@ namespace Programming
             MoviesListBox.FormattingEnabled = true;
             MoviesListBox.Location = new Point(6, 26);
             MoviesListBox.Name = "MoviesListBox";
-            MoviesListBox.Size = new Size(150, 304);
+            MoviesListBox.Size = new Size(150, 404);
             MoviesListBox.TabIndex = 8;
             MoviesListBox.SelectedIndexChanged += MoviesListBox_SelectedIndexChanged;
             // 
             // FindMovieBtn
             // 
             FindMovieBtn.BackColor = Color.Silver;
-            FindMovieBtn.Location = new Point(162, 301);
+            FindMovieBtn.Location = new Point(162, 401);
             FindMovieBtn.Name = "FindMovieBtn";
             FindMovieBtn.Size = new Size(125, 29);
             FindMovieBtn.TabIndex = 7;
@@ -458,9 +469,15 @@ namespace Programming
             // 
             // groupBox3
             // 
+            groupBox3.Controls.Add(IdTextBox);
+            groupBox3.Controls.Add(CenterYTextBox);
+            groupBox3.Controls.Add(label13);
             groupBox3.Controls.Add(RectanglesListBox);
+            groupBox3.Controls.Add(label11);
             groupBox3.Controls.Add(FindRectangleBtn);
+            groupBox3.Controls.Add(CenterXTextBox);
             groupBox3.Controls.Add(ColorTextBox);
+            groupBox3.Controls.Add(label12);
             groupBox3.Controls.Add(label5);
             groupBox3.Controls.Add(WidthTextBox);
             groupBox3.Controls.Add(label4);
@@ -468,24 +485,58 @@ namespace Programming
             groupBox3.Controls.Add(label3);
             groupBox3.Location = new Point(8, 6);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(297, 339);
+            groupBox3.Size = new Size(297, 448);
             groupBox3.TabIndex = 0;
             groupBox3.TabStop = false;
             groupBox3.Text = "Rectangles";
+            // 
+            // IdTextBox
+            // 
+            IdTextBox.Location = new Point(162, 316);
+            IdTextBox.Name = "IdTextBox";
+            IdTextBox.ReadOnly = true;
+            IdTextBox.Size = new Size(125, 27);
+            IdTextBox.TabIndex = 14;
+            // 
+            // CenterYTextBox
+            // 
+            CenterYTextBox.Location = new Point(162, 263);
+            CenterYTextBox.Name = "CenterYTextBox";
+            CenterYTextBox.ReadOnly = true;
+            CenterYTextBox.Size = new Size(125, 27);
+            CenterYTextBox.TabIndex = 16;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(162, 293);
+            label13.Name = "label13";
+            label13.Size = new Size(25, 20);
+            label13.TabIndex = 13;
+            label13.Text = "Id:";
             // 
             // RectanglesListBox
             // 
             RectanglesListBox.FormattingEnabled = true;
             RectanglesListBox.Location = new Point(6, 26);
             RectanglesListBox.Name = "RectanglesListBox";
-            RectanglesListBox.Size = new Size(150, 304);
+            RectanglesListBox.Size = new Size(150, 404);
             RectanglesListBox.TabIndex = 8;
             RectanglesListBox.SelectedIndexChanged += RectanglesListBox_SelectedIndexChanged;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(162, 240);
+            label11.Name = "label11";
+            label11.Size = new Size(67, 20);
+            label11.TabIndex = 15;
+            label11.Text = "Center Y:";
             // 
             // FindRectangleBtn
             // 
             FindRectangleBtn.BackColor = Color.Silver;
-            FindRectangleBtn.Location = new Point(162, 301);
+            FindRectangleBtn.Location = new Point(162, 401);
             FindRectangleBtn.Name = "FindRectangleBtn";
             FindRectangleBtn.Size = new Size(125, 29);
             FindRectangleBtn.TabIndex = 7;
@@ -493,18 +544,35 @@ namespace Programming
             FindRectangleBtn.UseVisualStyleBackColor = false;
             FindRectangleBtn.Click += FindRectangleBtn_Click;
             // 
+            // CenterXTextBox
+            // 
+            CenterXTextBox.Location = new Point(162, 208);
+            CenterXTextBox.Name = "CenterXTextBox";
+            CenterXTextBox.ReadOnly = true;
+            CenterXTextBox.Size = new Size(125, 27);
+            CenterXTextBox.TabIndex = 14;
+            // 
             // ColorTextBox
             // 
-            ColorTextBox.Location = new Point(162, 193);
+            ColorTextBox.Location = new Point(162, 155);
             ColorTextBox.Name = "ColorTextBox";
             ColorTextBox.Size = new Size(125, 27);
             ColorTextBox.TabIndex = 6;
             ColorTextBox.TextChanged += ColorTextBox_TextChanged;
             // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(162, 185);
+            label12.Name = "label12";
+            label12.Size = new Size(68, 20);
+            label12.TabIndex = 13;
+            label12.Text = "Center X:";
+            // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(162, 170);
+            label5.Location = new Point(162, 132);
             label5.Name = "label5";
             label5.Size = new Size(48, 20);
             label5.TabIndex = 5;
@@ -512,7 +580,7 @@ namespace Programming
             // 
             // WidthTextBox
             // 
-            WidthTextBox.Location = new Point(162, 121);
+            WidthTextBox.Location = new Point(162, 102);
             WidthTextBox.Name = "WidthTextBox";
             WidthTextBox.Size = new Size(125, 27);
             WidthTextBox.TabIndex = 4;
@@ -521,7 +589,7 @@ namespace Programming
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(162, 98);
+            label4.Location = new Point(162, 79);
             label4.Name = "label4";
             label4.Size = new Size(52, 20);
             label4.TabIndex = 3;
@@ -662,8 +730,14 @@ namespace Programming
             LengthTextBox.Text = _currentRectangle.Length.ToString();
             WidthTextBox.Text = _currentRectangle.Width.ToString();
             ColorTextBox.Text = _currentRectangle.Color.ToString();
+
+            CenterXTextBox.Text = _currentRectangle.Center.X.ToString();
+            CenterYTextBox.Text = _currentRectangle.Center.Y.ToString();
+
+            IdTextBox.Text = _currentRectangle.Id.ToString();
         }
 
+        
         private void LengthTextBox_TextChanged(object sender, EventArgs e)
         {
             try

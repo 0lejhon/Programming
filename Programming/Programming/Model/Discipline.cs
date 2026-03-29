@@ -5,7 +5,7 @@
         private string _name;
         private int _credits;
         private int _semester;
-        private double _grade;
+        private int _grade;
 
         public string Name
         {
@@ -23,8 +23,7 @@
             get { return _credits; }
             set
             {
-                if (value <= 0 || value > 10)
-                    throw new ArgumentException("Кредиты от 1 до 10");
+                Validator.AssertValueInRange(value, 1, 10, "Credits");
                 _credits = value;
             }
         }
@@ -34,26 +33,24 @@
             get { return _semester;}
             set
             {
-                if (value < 1 || value > 10)
-                    throw new ArgumentException("Семестр от 1 до 10");
+                Validator.AssertValueInRange(value, 1, 8, "Semester");
                 _semester = value;
             }
         }
 
-        public double Grade
+        public int Grade
         {
             get { return _grade; }
             set
             {
-                if (value < 2 || value > 5)
-                    throw new ArgumentException("Оценка от 2 до 5");
+                Validator.AssertValueInRange(value, 2, 5, "Grade");
                 _grade = value;
             }
         }
 
         public Discipline() { }
 
-        public Discipline(string name, int credits, int semester, double grade)
+        public Discipline(string name, int credits, int semester, int grade)
         {
             Name = name;
             Credits = credits;

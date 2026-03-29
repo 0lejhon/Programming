@@ -34,8 +34,7 @@
             get { return _durationSeconds; }
             set
             {
-                if (value <= 0)
-                    throw new ArgumentException("Длительность должна быть больше 0");
+                Validator.AssertOnPositiveValue(value, "DurationSeconds");
                 _durationSeconds = value;
             }
         }
@@ -45,8 +44,7 @@
             get { return _year; }
             set
             {
-                if (value < 1900 || value > 2026)
-                    throw new ArgumentException("Год от 1900 до 2026");
+                Validator.AssertValueInRange(value, 1900, 2026, "Year");
                 _year = value;
             }
         }
