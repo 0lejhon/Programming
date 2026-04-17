@@ -1,6 +1,7 @@
 using Programming.Model;
 using System;
 using System.Drawing;
+using System.Drawing.Text;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
@@ -23,8 +24,10 @@ namespace Programming
                 double length = random.Next(10, 250);
                 double width = random.Next(10, 150);
                 string color = colors[random.Next(colors.Length)];
+                double x = random.Next(0, Math.Max(1, canvasPanel.Width - (int)width));
+                double y = random.Next(0, Math.Max(1, canvasPanel.Height - (int)length));
 
-                _rectangles[i] = new Model.Rectangle(length, width, color);
+                _rectangles[i] = new Model.Rectangle(length, width, color, x, y);
             }
 
             RectanglesListBox.Items.AddRange(new object[] { "Rectangle 1", "Rectangle 2", "Rectangle 3", "Rectangle 4", "Rectangle 5" });
@@ -37,7 +40,14 @@ namespace Programming
             _movies[4] = new Movie { Title = "The Holdovers", DurationMinutes = 133, ReleaseYear = 2023, Genre = "Drama", Rating = 8.5 };
 
             MoviesListBox.Items.AddRange(new object[] { "Movie 1", "Movie 2", "Movie 3", "Movie 4", "Movie 5" });
+
+
+            _rect = new List<Model.Rectangle>();
+            _rectPanels = new List<Panel>();
         }
+
+        private Random _random = new Random();
+
         private TabControl tabControl1;
         private TabPage tabPage1;
         private ListBox ValuesListBox;
@@ -89,7 +99,30 @@ namespace Programming
         private TextBox YearTextBox;
         private TextBox IdTextBox;
         private Label label13;
+        private TabPage tabPage3;
+        private Panel mainPanel;
+        private Panel leftPanel;
+        private TextBox LengthRectTextBox;
+        private TextBox WidthRectTextBox;
+        private TextBox CenterYRectTextBox;
+        private TextBox CenterXRectTextBox;
+        private TextBox IdRectTextBox;
+        private Label label20;
+        private Label label19;
+        private Label label18;
+        private Label label17;
+        private Label label16;
+        private Label label15;
+        private Button DeleteRectBtn;
+        private Button AddRectBtn;
+        private ListBox RectListBox;
+        private Label label14;
+        private Panel canvasPanel;
         private Movie _currentMovie;
+
+        private List<Model.Rectangle> _rect;
+        private Model.Rectangle _currentRect;
+        private List<Panel> _rectPanels;
 
         private void InitializeComponent()
         {
@@ -140,6 +173,25 @@ namespace Programming
             label4 = new Label();
             LengthTextBox = new TextBox();
             label3 = new Label();
+            tabPage3 = new TabPage();
+            leftPanel = new Panel();
+            LengthRectTextBox = new TextBox();
+            WidthRectTextBox = new TextBox();
+            CenterYRectTextBox = new TextBox();
+            CenterXRectTextBox = new TextBox();
+            IdRectTextBox = new TextBox();
+            label20 = new Label();
+            label19 = new Label();
+            label18 = new Label();
+            label17 = new Label();
+            label16 = new Label();
+            label15 = new Label();
+            DeleteRectBtn = new Button();
+            AddRectBtn = new Button();
+            RectListBox = new ListBox();
+            label14 = new Label();
+            mainPanel = new Panel();
+            canvasPanel = new Panel();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             SeasonGroupBox.SuspendLayout();
@@ -148,17 +200,21 @@ namespace Programming
             tabPage2.SuspendLayout();
             groupBox4.SuspendLayout();
             groupBox3.SuspendLayout();
+            tabPage3.SuspendLayout();
+            leftPanel.SuspendLayout();
+            mainPanel.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
             // 
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(635, 493);
+            tabControl1.Size = new Size(731, 489);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
@@ -169,7 +225,7 @@ namespace Programming
             tabPage1.Location = new Point(4, 29);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(627, 460);
+            tabPage1.Size = new Size(723, 456);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Enums";
             tabPage1.UseVisualStyleBackColor = true;
@@ -336,7 +392,7 @@ namespace Programming
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(627, 460);
+            tabPage2.Size = new Size(723, 456);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Classes";
             tabPage2.UseVisualStyleBackColor = true;
@@ -612,9 +668,200 @@ namespace Programming
             label3.TabIndex = 1;
             label3.Text = "Length:";
             // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(leftPanel);
+            tabPage3.Controls.Add(mainPanel);
+            tabPage3.Location = new Point(4, 29);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(723, 456);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Rectangles";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // leftPanel
+            // 
+            leftPanel.Controls.Add(LengthRectTextBox);
+            leftPanel.Controls.Add(WidthRectTextBox);
+            leftPanel.Controls.Add(CenterYRectTextBox);
+            leftPanel.Controls.Add(CenterXRectTextBox);
+            leftPanel.Controls.Add(IdRectTextBox);
+            leftPanel.Controls.Add(label20);
+            leftPanel.Controls.Add(label19);
+            leftPanel.Controls.Add(label18);
+            leftPanel.Controls.Add(label17);
+            leftPanel.Controls.Add(label16);
+            leftPanel.Controls.Add(label15);
+            leftPanel.Controls.Add(DeleteRectBtn);
+            leftPanel.Controls.Add(AddRectBtn);
+            leftPanel.Controls.Add(RectListBox);
+            leftPanel.Controls.Add(label14);
+            leftPanel.Dock = DockStyle.Left;
+            leftPanel.Location = new Point(3, 3);
+            leftPanel.Name = "leftPanel";
+            leftPanel.Size = new Size(292, 450);
+            leftPanel.TabIndex = 0;
+            // 
+            // LengthRectTextBox
+            // 
+            LengthRectTextBox.Location = new Point(75, 381);
+            LengthRectTextBox.Name = "LengthRectTextBox";
+            LengthRectTextBox.Size = new Size(125, 27);
+            LengthRectTextBox.TabIndex = 29;
+            LengthRectTextBox.TextChanged += LengthRectTextBox_TextChanged;
+            LengthRectTextBox.Leave += LengthRectTextBox_Leave;
+            // 
+            // WidthRectTextBox
+            // 
+            WidthRectTextBox.Location = new Point(75, 348);
+            WidthRectTextBox.Name = "WidthRectTextBox";
+            WidthRectTextBox.Size = new Size(125, 27);
+            WidthRectTextBox.TabIndex = 28;
+            WidthRectTextBox.TextChanged += WidthRectTextBox_TextChanged;
+            WidthRectTextBox.Leave += WidthRectTextBox_Leave;
+            // 
+            // CenterYRectTextBox
+            // 
+            CenterYRectTextBox.Location = new Point(75, 321);
+            CenterYRectTextBox.Name = "CenterYRectTextBox";
+            CenterYRectTextBox.Size = new Size(125, 27);
+            CenterYRectTextBox.TabIndex = 27;
+            CenterYRectTextBox.TextChanged += CenterYRectTextBox_TextChanged;
+            CenterYRectTextBox.Leave += CenterYRectTextBox_Leave;
+            // 
+            // CenterXRectTextBox
+            // 
+            CenterXRectTextBox.Location = new Point(75, 288);
+            CenterXRectTextBox.Name = "CenterXRectTextBox";
+            CenterXRectTextBox.Size = new Size(125, 27);
+            CenterXRectTextBox.TabIndex = 26;
+            CenterXRectTextBox.TextChanged += CenterXRectTextBox_TextChanged;
+            CenterXRectTextBox.Leave += CenterXRectTextBox_Leave;
+            // 
+            // IdRectTextBox
+            // 
+            IdRectTextBox.Location = new Point(75, 258);
+            IdRectTextBox.Name = "IdRectTextBox";
+            IdRectTextBox.ReadOnly = true;
+            IdRectTextBox.Size = new Size(125, 27);
+            IdRectTextBox.TabIndex = 25;
+            // 
+            // label20
+            // 
+            label20.AutoSize = true;
+            label20.Location = new Point(12, 381);
+            label20.Name = "label20";
+            label20.Size = new Size(57, 20);
+            label20.TabIndex = 24;
+            label20.Text = "Height:";
+            // 
+            // label19
+            // 
+            label19.AutoSize = true;
+            label19.Location = new Point(17, 351);
+            label19.Name = "label19";
+            label19.Size = new Size(52, 20);
+            label19.TabIndex = 23;
+            label19.Text = "Width:";
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Location = new Point(49, 321);
+            label18.Name = "label18";
+            label18.Size = new Size(20, 20);
+            label18.TabIndex = 22;
+            label18.Text = "Y:";
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Location = new Point(48, 291);
+            label17.Name = "label17";
+            label17.Size = new Size(21, 20);
+            label17.TabIndex = 21;
+            label17.Text = "X:";
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Location = new Point(44, 261);
+            label16.Name = "label16";
+            label16.Size = new Size(25, 20);
+            label16.TabIndex = 20;
+            label16.Text = "Id:";
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Location = new Point(6, 228);
+            label15.Name = "label15";
+            label15.Size = new Size(139, 20);
+            label15.TabIndex = 19;
+            label15.Text = "Selected Rectangle:";
+            // 
+            // DeleteRectBtn
+            // 
+            DeleteRectBtn.FlatStyle = FlatStyle.Flat;
+            DeleteRectBtn.Location = new Point(117, 183);
+            DeleteRectBtn.Name = "DeleteRectBtn";
+            DeleteRectBtn.Size = new Size(94, 29);
+            DeleteRectBtn.TabIndex = 18;
+            DeleteRectBtn.Text = "Delete";
+            DeleteRectBtn.UseVisualStyleBackColor = true;
+            DeleteRectBtn.Click += DeleteRectBtn_Click;
+            // 
+            // AddRectBtn
+            // 
+            AddRectBtn.FlatStyle = FlatStyle.Flat;
+            AddRectBtn.Location = new Point(17, 183);
+            AddRectBtn.Name = "AddRectBtn";
+            AddRectBtn.Size = new Size(94, 29);
+            AddRectBtn.TabIndex = 17;
+            AddRectBtn.Text = "Add";
+            AddRectBtn.UseVisualStyleBackColor = true;
+            AddRectBtn.Click += AddRectBtn_Click;
+            // 
+            // RectListBox
+            // 
+            RectListBox.FormattingEnabled = true;
+            RectListBox.Location = new Point(0, 20);
+            RectListBox.Name = "RectListBox";
+            RectListBox.Size = new Size(285, 144);
+            RectListBox.TabIndex = 16;
+            RectListBox.SelectedIndexChanged += RectListBox_SelectedIndexChanged;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(0, 0);
+            label14.Name = "label14";
+            label14.Size = new Size(84, 20);
+            label14.TabIndex = 15;
+            label14.Text = "Rectangles:";
+            // 
+            // mainPanel
+            // 
+            mainPanel.BorderStyle = BorderStyle.FixedSingle;
+            mainPanel.Controls.Add(canvasPanel);
+            mainPanel.Dock = DockStyle.Fill;
+            mainPanel.Location = new Point(3, 3);
+            mainPanel.Name = "mainPanel";
+            mainPanel.Size = new Size(717, 450);
+            mainPanel.TabIndex = 15;
+            // 
+            // canvasPanel
+            // 
+            canvasPanel.BorderStyle = BorderStyle.FixedSingle;
+            canvasPanel.Location = new Point(290, 1);
+            canvasPanel.Name = "canvasPanel";
+            canvasPanel.Size = new Size(421, 448);
+            canvasPanel.TabIndex = 0;
+            // 
             // MainForm
             // 
-            ClientSize = new Size(635, 493);
+            ClientSize = new Size(731, 489);
             Controls.Add(tabControl1);
             Name = "MainForm";
             Load += MainForm_Load;
@@ -631,6 +878,10 @@ namespace Programming
             groupBox4.PerformLayout();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
+            tabPage3.ResumeLayout(false);
+            leftPanel.ResumeLayout(false);
+            leftPanel.PerformLayout();
+            mainPanel.ResumeLayout(false);
             ResumeLayout(false);
 
         }
@@ -737,7 +988,7 @@ namespace Programming
             IdTextBox.Text = _currentRectangle.Id.ToString();
         }
 
-        
+
         private void LengthTextBox_TextChanged(object sender, EventArgs e)
         {
             try
@@ -913,5 +1164,248 @@ namespace Programming
             int maxRatingIndex = FindMovieWithMaxRating();
             MoviesListBox.SelectedIndex = maxRatingIndex;
         }
+
+
+        private void AddRectBtn_Click(object sender, EventArgs e)
+        {
+            var rect = RectangleFactory.Randomize(canvasPanel.Width, canvasPanel.Height);
+
+            _rect.Add(rect);
+
+            Panel rectPanel = new Panel();
+            rectPanel.Width = (int)rect.Width;
+            rectPanel.Height = (int)rect.Length;
+            rectPanel.BackColor = Color.FromArgb(127, 127, 255, 127);
+            rectPanel.Location = new Point((int)rect.X, (int)rect.Y);
+
+            canvasPanel.Controls.Add(rectPanel);
+            _rectPanels.Add(rectPanel);
+
+            UpdateRectListBox();
+            FindCollisions();
+        }
+
+        private void UpdateRectListBox()
+        {
+            int selectedIndex = RectListBox.SelectedIndex;
+
+            RectListBox.Items.Clear();
+            foreach (var rect in _rect)
+            {
+                RectListBox.Items.Add(rect);
+            }
+
+            if (selectedIndex >= 0 && selectedIndex < RectListBox.Items.Count)
+                RectListBox.SelectedIndex = selectedIndex;
+        }
+
+        private void DeleteRectBtn_Click(object sender, EventArgs e)
+        {
+            if (RectListBox.SelectedIndex < 0)
+                return;
+
+            int index = RectListBox.SelectedIndex;
+
+            _rect.RemoveAt(index);
+
+            if (index >= 0 && index < _rectPanels.Count)
+            {
+                canvasPanel.Controls.Remove(_rectPanels[index]);
+            }
+
+            _currentRect = null;
+            UpdateRectListBox();
+            ClearRectangleInfo();
+            FindCollisions();
+        }
+
+        private void RectListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (RectListBox.SelectedIndex < 0)
+            {
+                _currentRect = null;
+                ClearRectangleInfo();
+                return;
+            }
+
+            _currentRect = _rect[RectListBox.SelectedIndex];
+            UpdateRectangleInfo(_currentRect);
+        }
+
+        private void ClearRectangleInfo()
+        {
+            IdRectTextBox.Clear();
+            CenterXRectTextBox.Clear();
+            CenterYRectTextBox.Clear();
+            WidthRectTextBox.Clear();
+            LengthRectTextBox.Clear();
+
+            IdRectTextBox.BackColor = Color.White;
+            CenterXRectTextBox.BackColor = Color.White;
+            CenterYRectTextBox.BackColor = Color.White;
+            WidthRectTextBox.BackColor = Color.White;
+            LengthRectTextBox.BackColor = Color.White;
+        }
+
+        private void WidthRectTextBox_TextChanged(object sender, EventArgs e)
+        {
+            if (_currentRect == null)
+                return;
+
+            if (double.TryParse(WidthRectTextBox.Text, out double width) && width > 0 && width <= 1000)
+            {
+                WidthRectTextBox.BackColor = Color.White;
+            }
+            else
+                WidthRectTextBox.BackColor = Color.LightPink;
+        }
+
+        private void LengthRectTextBox_TextChanged(object sender, EventArgs e)
+        {
+            if (_currentRect == null) return;
+
+            if (double.TryParse(LengthRectTextBox.Text, out double length) && length > 0 && length <= 1000)
+            {
+                LengthRectTextBox.BackColor = Color.White;
+            }
+            else
+                LengthRectTextBox.BackColor = Color.LightPink;
+        }
+
+
+        private void UpdateRectPanel()
+        {
+            if (_currentRect == null) return;
+
+            int index = _rect.IndexOf(_currentRect);
+            if (index < 0 || index >= _rectPanels.Count) return;
+
+            _rectPanels[index].Width = (int)_currentRect.Width;
+            _rectPanels[index].Height = (int)_currentRect.Length;
+        }
+        private void CenterXRectTextBox_TextChanged(object sender, EventArgs e)
+        {
+            if (_currentRect == null) return;
+
+            if (double.TryParse(CenterXRectTextBox.Text, out double value) && value >= 0)
+            {
+                CenterXRectTextBox.BackColor = Color.White;
+            }
+
+            else
+                CenterXRectTextBox.BackColor = Color.LightPink;
+        }
+
+        private void CenterYRectTextBox_TextChanged(object sender, EventArgs e)
+        {
+            if (_currentRect == null) return;
+
+            if (double.TryParse(CenterYRectTextBox.Text, out double value) && value >= 0)
+            {
+                CenterYRectTextBox.BackColor = Color.White;
+            }
+            else
+                CenterYRectTextBox.BackColor = Color.LightPink;
+        }
+
+        private void FindCollisions()
+        {
+            for (int i = 0; i < _rectPanels.Count; i++)
+            {
+                _rectPanels[i].BackColor = Color.FromArgb(127, 127, 255, 127);
+            }
+            for (int i = 0; i < _rect.Count; i++)
+            {
+                for (int j = i + 1; j < _rect.Count; j++)
+                {
+                    if (CollisionManager.IsCollision(_rect[i], _rect[j]))
+                    {
+                        _rectPanels[i].BackColor = Color.FromArgb(127, 255, 127, 127);
+                        _rectPanels[j].BackColor = Color.FromArgb(127, 255, 127, 127);
+                    }
+                }
+            }
+            canvasPanel.Refresh();
+        }
+
+        private void UpdateRect(int index, double length, double width, double x, double y, string color)
+        {
+            if (index < 0 || index >= _rect.Count) return;
+            if (length <= 0 || width <= 0) return;
+            if (x < 0 || y < 0) return;
+            if (x + width > canvasPanel.Width) return;
+            if (y + length > canvasPanel.Height) return;
+
+            _rect[index] = new Model.Rectangle(length, width, color, x, y);
+            _currentRect = _rect[index];
+
+            var panel = _rectPanels[index];
+            panel.Left = (int)x;
+            panel.Top = (int)y;
+            panel.Width = (int)width;
+            panel.Height = (int)length;
+
+            FindCollisions();
+            canvasPanel.Invalidate();
+            canvasPanel.Update();
+            canvasPanel.Refresh();
+        }
+
+        private void TryUpdateCurrentRect()
+        {
+            if (_currentRect == null) return;
+
+            int index = _rect.IndexOf(_currentRect);
+            if (index < 0) return;
+
+            if (!double.TryParse(LengthRectTextBox.Text, out double length)) return;
+            if (!double.TryParse(WidthRectTextBox.Text, out double width)) return;
+            if (!double.TryParse(CenterXRectTextBox.Text, out double centerX)) return;
+            if (!double.TryParse(CenterYRectTextBox.Text, out double centerY)) return;
+
+            double x = centerX - width / 2;
+            double y = centerY - length / 2;
+
+            UpdateRect(index, length, width, x, y, "Green");
+        }
+        private void UpdateRectangleInfo(Model.Rectangle rectangle)
+        {
+            if (rectangle == null) return;
+
+            IdRectTextBox.Text = rectangle.Id.ToString();
+            CenterXRectTextBox.Text = rectangle.Center.X.ToString();
+            CenterYRectTextBox.Text = rectangle.Center.Y.ToString();
+            WidthRectTextBox.Text = rectangle.Width.ToString();
+            LengthRectTextBox.Text = rectangle.Length.ToString();
+
+            IdRectTextBox.BackColor = Color.White;
+            CenterXRectTextBox.BackColor = Color.White;
+            CenterYRectTextBox.BackColor = Color.White;
+            WidthRectTextBox.BackColor = Color.White;
+            LengthRectTextBox.BackColor = Color.White;
+        }
+
+        private void CenterXRectTextBox_Leave(object sender, EventArgs e)
+        {
+            TryUpdateCurrentRect();
+        }
+
+        private void CenterYRectTextBox_Leave(object sender, EventArgs e)
+        {
+            TryUpdateCurrentRect();
+        }
+
+        private void WidthRectTextBox_Leave(object sender, EventArgs e)
+        {
+
+            TryUpdateCurrentRect();
+        }
+
+        private void LengthRectTextBox_Leave(object sender, EventArgs e)
+        {
+            TryUpdateCurrentRect();
+        }
     }
 }
+
+    

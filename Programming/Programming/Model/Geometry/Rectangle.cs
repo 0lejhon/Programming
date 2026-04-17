@@ -8,6 +8,8 @@ namespace Programming.Model
         private double _width;
         private string _color;
         private int _id;
+        private double _x;
+        private double _y;
 
         private static int _allRectanglesCount = 0;
         public double Length
@@ -40,12 +42,24 @@ namespace Programming.Model
             get { return _id; }
         }
 
+        public double X
+        {
+            get { return _x; }
+            set { _x = value; }
+        }
+
+        public double Y
+        {
+            get { return _y; }
+            set { _y = value; }
+        }
+
         public static int AllRectanglesCount
         {
             get { return _allRectanglesCount; }
         }
 
-        public Rectangle(double length, double width, string color)
+        public Rectangle(double length, double width, string color, double x, double y)
         {
             _allRectanglesCount++;
             _id = _allRectanglesCount;
@@ -53,8 +67,15 @@ namespace Programming.Model
             Length = length;
             Width = width;
             Color = color;
+            X = x;
+            Y = y;
 
-            Center = new Point2D(Length / 2, Width / 2);
+            Center = new Point2D(X + Width / 2, Y + Length / 2);
+        }
+
+        public override string ToString()
+        {
+            return $"Id: {Id}, X: {Center.X}, Y: {Center.Y}, W: {Width}, H: {Length}";
         }
     }
 }
