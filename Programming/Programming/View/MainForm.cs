@@ -1211,6 +1211,7 @@ namespace Programming
             if (index >= 0 && index < _rectPanels.Count)
             {
                 canvasPanel.Controls.Remove(_rectPanels[index]);
+                _rectPanels.RemoveAt(index);
             }
 
             _currentRect = null;
@@ -1228,7 +1229,10 @@ namespace Programming
                 return;
             }
 
-            _currentRect = _rect[RectListBox.SelectedIndex];
+            int index = RectListBox.SelectedIndex;
+            if (index < 0 || index >= _rect.Count) return;
+
+            _currentRect = _rect[index];
             UpdateRectangleInfo(_currentRect);
         }
 
