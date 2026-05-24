@@ -3,10 +3,19 @@ using Programming.Model;
 
 namespace Programming
 {
+    /// <summary>
+    /// Фабрика для создания случайных прямоугольников.
+    /// </summary>
     public static class RectangleFactory
     {
         private static readonly Random _random = new Random();
 
+        /// <summary>
+        /// Создает случайный прямоугольник на холсте заданного размера.
+        /// </summary>
+        /// <param name="canvasWidth">Ширина холста.</param>
+        /// <param name="canvasHeight">Высота холста.</param>
+        /// <returns>Новый прямоугольник со случайными размерами, цветом и позицией.</returns>
         public static Model.Rectangle Randomize(int canvasWidth, int canvasHeight)
         {
             string[] colors = { "Red", "Orange", "Yellow", "Green", "LightBlue", "Blue", "Purple" };

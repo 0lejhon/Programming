@@ -10,8 +10,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией разбора дня недели.
+    /// </summary>
     public partial class EnumsWeekdayParsingControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="EnumsWeekdayParsingControl"/>.
+        /// </summary>
         public EnumsWeekdayParsingControl()
         {
             InitializeComponent();

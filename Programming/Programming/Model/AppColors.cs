@@ -1,5 +1,8 @@
 ﻿namespace Programming.Model
 {
+    /// <summary>
+    /// Цвета для приложения.
+    /// </summary>
     public static class AppColors
     {
         public static readonly Color Valid = Color.White;

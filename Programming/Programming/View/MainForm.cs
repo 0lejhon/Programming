@@ -1,6 +1,6 @@
 using Programming.Model;
 using System;
-using System.Drawing;
+using System.Drawing; 
 using System.Drawing.Text;
 using System.Linq;
 using System.Reflection;
@@ -9,8 +9,14 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace Programming
 {
+    /// <summary>
+    /// √лавна€ форма программы.
+    /// </summary>
     public partial class MainForm : Form
     {
+        /// <summary>
+        /// —оздает экземпл€р класса <see cref="MainForm"/>.
+        /// </summary>
         public MainForm()
         {
             InitializeComponent();
@@ -29,6 +35,9 @@ namespace Programming
         private RectanglesCollisionControl rectanglesCollisionControl1;
         private ClassesRectanglesControl classesRectanglesControl1;
 
+        /// <summary>
+        /// »нициализирует все элементы формы.
+        /// </summary>
         private void InitializeComponent()
         {
             tabControl1 = new TabControl();

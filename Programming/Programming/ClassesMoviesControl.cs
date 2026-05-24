@@ -11,8 +11,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией работы с фильмами.
+    /// </summary>
     public partial class ClassesMoviesControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="ClassesMoviesControl"/>.
+        /// </summary>
         public ClassesMoviesControl()
         {
             InitializeComponent();

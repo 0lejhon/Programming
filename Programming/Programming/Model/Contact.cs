@@ -1,5 +1,8 @@
 ﻿namespace Programming.Model
 {
+    /// <summary>
+    /// Класс контакта.
+    /// </summary>
     public class Contact
     {
         private string _name;
@@ -8,6 +11,9 @@
         private string _email;
         private string _isFavorite;
 
+        /// <summary>
+        /// Возвращает и задает имя. Только буквы английского алфавита, не пустое.
+        /// </summary>
         public string Name
         {
             get { return _name; }
@@ -21,6 +27,9 @@
             }
         }
 
+        /// <summary>
+        /// Возвращает и задает фамилию. Только буквы английского алфавита, не пустое.
+        /// </summary>
         public string Surname
         {
             get { return _surname; }
@@ -33,7 +42,9 @@
             }
         }
 
-
+        /// <summary>
+        /// Возвращает и задает номер телефона. Не пустой.
+        /// </summary>
         public string PhoneNumber
         {
             get { return _phoneNumber; }
@@ -45,16 +56,33 @@
             }
         }
 
+        /// <summary>
+        /// Возвращает и задает электронную почту.
+        /// </summary>
         public string Email { get; set; }
 
+        /// <summary>
+        /// Возвращает и задает статус избранного.
+        /// </summary>
         public string IsFavorite
         {
             get { return _isFavorite; }
             set { _isFavorite = value; }
         }
 
+        /// <summary>
+        /// Создает пустой экземпляр класса <see cref="Contact"/>.
+        /// </summary>
         public Contact() { }
 
+        /// <summary>
+        /// Создает экземпляр класса <see cref="Contact"/>.
+        /// </summary>
+        /// <param name="name">Имя. Только буквы английского алфавита, не пустое.</param>
+        /// <param name="phoneNumber">Номер телефона. Не пустой.</param>
+        /// <param name="email">Электронная почта.</param>
+        /// <param name="isFavorite">Статус избранного.</param>
+        /// <param name="surname">Фамилия. Только буквы английского алфавита, не пустое.</param>
         public Contact(string name, string phoneNumber, string email, string isFavorite, string surname)
         {
             Name = name;

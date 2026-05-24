@@ -12,8 +12,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией пересечений прямоугольников.
+    /// </summary>
     public partial class RectanglesCollisionControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="RectanglesCollisionControl"/>.
+        /// </summary>
         public RectanglesCollisionControl()
         {
             InitializeComponent();

@@ -1,11 +1,17 @@
 ﻿namespace Programming.Model
 {
+    /// <summary>
+    /// Класс кольца.
+    /// </summary>
     public class Ring
     {
         private Point2D _center;
         private double _innerRadius;
         private double _outerRadius;
 
+        /// <summary>
+        /// Возвращает и задает центр кольца.
+        /// </summary>
         public Point2D Center
         {
             get { return _center; }
@@ -17,6 +23,9 @@
             }
         }
 
+        /// <summary>
+        /// Возвращает и задает внутренний радиус кольца. Должен быть положительным и меньше внешнего.
+        /// </summary>
         public double InnerRadius
         {
             get { return _innerRadius; }
@@ -27,6 +36,9 @@
             }
         }
 
+        /// <summary>
+        /// Возвращает и задает внешний радиус кольца. Должен быть положительным и больше внутреннего.
+        /// </summary>
         public double OuterRadius
         {
             get { return _outerRadius; }
@@ -37,6 +49,9 @@
             }
         }
 
+        /// <summary>
+        /// Возвращает площадь кольца.
+        /// </summary>
         public double Area
         {
             get
@@ -55,6 +70,12 @@
                 throw new ArgumentException("InnerRadius не может быть больше или равен OuterRadius");
         }
 
+        /// <summary>
+        /// Создает экземпляр класса <see cref="Ring"/>.
+        /// </summary>
+        /// <param name="center">Центр кольца. Не может быть null.</param>
+        /// <param name="outerRadius">Внешний радиус. Должен быть положительным.</param>
+        /// <param name="innerRadius">Внутренний радиус. Должен быть положительным и меньше внешнего.</param>
         public Ring(Point2D center, double outerRadius, double innerRadius)
         {
             Center = center;

@@ -1,4 +1,4 @@
-﻿using Programming.Model;
+﻿ using Programming.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,8 +11,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией работы с прямоугольниками.
+    /// </summary>
     public partial class ClassesRectanglesControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="ClassesRectanglesControl"/>.
+        /// </summary>
         public ClassesRectanglesControl()
         {
             InitializeComponent();

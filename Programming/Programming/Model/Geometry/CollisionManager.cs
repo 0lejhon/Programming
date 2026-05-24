@@ -1,7 +1,16 @@
 ﻿namespace Programming.Model
 {
+    /// <summary>
+    /// Содержит методы проверки пересечений фигур.
+    /// </summary>
     public static class CollisionManager
     {
+        /// <summary>
+        /// Проверяет пересечение двух прямоугольников.
+        /// </summary>
+        /// <param name="rectangle1">Первый прямоугольник.</param>
+        /// <param name="rectangle2">Второй прямоугольник.</param>
+        /// <returns>true, если прямоугольники пересекаются.</returns>
         public static bool IsCollision(Rectangle rectangle1, Rectangle rectangle2)
         {
             if (rectangle1 == null || rectangle2 == null)
@@ -24,6 +33,12 @@
             return xIntersection && yIntersection;
         }
 
+        /// <summary>
+        /// Проверяет пересечение двух колец.
+        /// </summary>
+        /// <param name="ring1">Первое кольцо.</param>
+        /// <param name="ring2">Второе кольцо.</param>
+        /// <returns>true, если кольца пересекаются.</returns>
         public static bool IsCollision(Ring ring1, Ring ring2)
         {
             if (ring1 == null || ring2 == null)

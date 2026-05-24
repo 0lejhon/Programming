@@ -11,8 +11,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией работы с сезонами.
+    /// </summary>
     public partial class EnumsSeasonsHandleControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="EnumsSeasonsHandleControl"/>.
+        /// </summary>
         public EnumsSeasonsHandleControl()
         {
             InitializeComponent();

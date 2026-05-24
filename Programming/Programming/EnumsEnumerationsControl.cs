@@ -11,8 +11,14 @@ using System.Windows.Forms;
 
 namespace Programming
 {
+    /// <summary>
+    /// Элемент управления демонстрацией работы с перечислениями.
+    /// </summary>
     public partial class EnumsEnumerationsControl : UserControl
     {
+        /// <summary>
+        /// Создает экземпляр класса <see cref="EnumsEnumerationsControl"/>.
+        /// </summary>
         public EnumsEnumerationsControl()
         {
             InitializeComponent();
