@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             ApartmentTextBox = new TextBox();
             CityTextBox = new TextBox();
@@ -41,6 +42,7 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
+            AddressToolTip = new ToolTip(components);
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -61,7 +63,7 @@
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(0, 3);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(752, 229);
+            groupBox1.Size = new Size(635, 537);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Delivery Address";
@@ -69,54 +71,54 @@
             // ApartmentTextBox
             // 
             ApartmentTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            ApartmentTextBox.Location = new Point(380, 180);
+            ApartmentTextBox.Location = new Point(115, 287);
             ApartmentTextBox.Name = "ApartmentTextBox";
-            ApartmentTextBox.Size = new Size(119, 27);
+            ApartmentTextBox.Size = new Size(152, 27);
             ApartmentTextBox.TabIndex = 11;
             ApartmentTextBox.TextChanged += ApartmentTextBox_TextChanged;
             // 
             // CityTextBox
             // 
             CityTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            CityTextBox.Location = new Point(473, 92);
+            CityTextBox.Location = new Point(115, 142);
             CityTextBox.Name = "CityTextBox";
-            CityTextBox.Size = new Size(260, 27);
+            CityTextBox.Size = new Size(173, 27);
             CityTextBox.TabIndex = 10;
             CityTextBox.TextChanged += CityTextBox_TextChanged;
             // 
             // BuildingTextBox
             // 
             BuildingTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            BuildingTextBox.Location = new Point(116, 180);
+            BuildingTextBox.Location = new Point(115, 243);
             BuildingTextBox.Name = "BuildingTextBox";
-            BuildingTextBox.Size = new Size(119, 27);
+            BuildingTextBox.Size = new Size(152, 27);
             BuildingTextBox.TabIndex = 9;
             BuildingTextBox.TextChanged += BuildingTextBox_TextChanged;
             // 
             // StreetTextBox
             // 
             StreetTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            StreetTextBox.Location = new Point(116, 138);
+            StreetTextBox.Location = new Point(115, 198);
             StreetTextBox.Name = "StreetTextBox";
-            StreetTextBox.Size = new Size(617, 27);
+            StreetTextBox.Size = new Size(451, 27);
             StreetTextBox.TabIndex = 8;
             StreetTextBox.TextChanged += StreetTextBox_TextChanged;
             // 
             // CountryTextBox
             // 
             CountryTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            CountryTextBox.Location = new Point(116, 92);
+            CountryTextBox.Location = new Point(115, 92);
             CountryTextBox.Name = "CountryTextBox";
-            CountryTextBox.Size = new Size(267, 27);
+            CountryTextBox.Size = new Size(173, 27);
             CountryTextBox.TabIndex = 7;
             CountryTextBox.TextChanged += CountryTextBox_TextChanged;
             // 
             // IndexTextBox
             // 
             IndexTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            IndexTextBox.Location = new Point(116, 39);
+            IndexTextBox.Location = new Point(115, 39);
             IndexTextBox.Name = "IndexTextBox";
-            IndexTextBox.Size = new Size(149, 27);
+            IndexTextBox.Size = new Size(113, 27);
             IndexTextBox.TabIndex = 6;
             IndexTextBox.TextChanged += IndexTextBox_TextChanged;
             // 
@@ -124,7 +126,7 @@
             // 
             label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label6.AutoSize = true;
-            label6.Location = new Point(275, 187);
+            label6.Location = new Point(26, 294);
             label6.Name = "label6";
             label6.Size = new Size(83, 20);
             label6.TabIndex = 5;
@@ -134,7 +136,7 @@
             // 
             label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label5.AutoSize = true;
-            label5.Location = new Point(409, 92);
+            label5.Location = new Point(26, 145);
             label5.Name = "label5";
             label5.Size = new Size(37, 20);
             label5.TabIndex = 4;
@@ -144,7 +146,7 @@
             // 
             label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label4.AutoSize = true;
-            label4.Location = new Point(26, 183);
+            label4.Location = new Point(26, 246);
             label4.Name = "label4";
             label4.Size = new Size(67, 20);
             label4.TabIndex = 3;
@@ -154,7 +156,7 @@
             // 
             label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label3.AutoSize = true;
-            label3.Location = new Point(26, 141);
+            label3.Location = new Point(26, 198);
             label3.Name = "label3";
             label3.Size = new Size(51, 20);
             label3.TabIndex = 2;
@@ -186,7 +188,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(groupBox1);
             Name = "AddressControl";
-            Size = new Size(752, 235);
+            Size = new Size(635, 543);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
@@ -207,5 +209,6 @@
         private Label label3;
         private Label label2;
         private Label label1;
+        private ToolTip AddressToolTip;
     }
 }

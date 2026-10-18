@@ -86,7 +86,7 @@ namespace ObjectOrientedPractics.View.Tabs
         private void IndexTextBox_TextChanged(object sender, EventArgs e)
         {
             bool isCorrect = int.TryParse(IndexTextBox.Text, out int index) &&
-                index >= 100000 && index <= 999999);
+                (index >= 100000 && index <= 999999);
 
             SetFieldState(IndexTextBox, isCorrect);
         }
