@@ -15,7 +15,7 @@ namespace ObjectOrientedPractics.Model
     {
         private readonly int _id;
         private string _fullname;
-        private string _address;
+        private Address _address;
 
         /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
@@ -37,17 +37,12 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Возвращает и задает адрес доставки.
+        /// Возвращает и задает адрес покупателя.
         /// </summary>
-        public string Address
+        public Address Address
         {
             get { return _address; } 
-            set
-            {
-                ValueValidator.AssertStringOnLength(value, 500, nameof(Address));
-
-                _address = value;
-            }
+            set { _address = value; }
         }
 
         /// <summary>
@@ -63,8 +58,8 @@ namespace ObjectOrientedPractics.Model
         /// Создает экземпляр класса <see cref="Customer"/>.
         /// </summary>
         /// <param name="fullname">ФИО покупателя.</param>
-        /// <param name="address">Адрес доставки.</param>
-        public Customer(string fullname, string address)
+        /// <param name="address">Адрес покупателя.</param>
+        public Customer(string fullname, Address address)
         {
             Fullname = fullname;
             Address = address;

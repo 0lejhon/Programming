@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,8 @@ namespace ObjectOrientedPractics.Model
         private string _name;
         private string _info;
         private double _cost;
+
+        private Category _category;
 
         /// <summary>
         /// Возвращает уникальный идентификатор товара.
@@ -76,6 +79,15 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
+        /// Возвращает и задает категорию товара.
+        /// </summary>
+        public Category Category
+        {
+            get { return _category; }
+            set { _category = value; }
+        }
+
+        /// <summary>
         /// Возвращает строковое представление товара.
         /// </summary>
         /// <returns>Название товара.</returns>
@@ -90,13 +102,16 @@ namespace ObjectOrientedPractics.Model
         /// <param name="name">Название товара.</param>
         /// <param name="info">Описание товара.</param>
         /// <param name="cost">Стоимость товара.</param>
-        public Item( string name, string info, double cost)
+        /// <param name="category">Категория товара.</param>
+        public Item( string name, string info, double cost, Category category)
         {
             Name = name;
             Info = info;
             Cost = cost;
 
             _id = IdGenerator.GetNextId();
+
+            Category = category;
         }
     }
 }

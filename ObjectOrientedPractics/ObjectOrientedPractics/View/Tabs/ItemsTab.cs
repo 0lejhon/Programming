@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -19,12 +20,31 @@ namespace ObjectOrientedPractics.View.Tabs
         public ItemsTab()
         {
             InitializeComponent();
+
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
         }
 
         /// <summary>
         /// Хранит список товаров.
         /// </summary>
         private List<Item> _items = new();
+
+        public List<Item> Items
+        {
+            get { return _items; }
+            set
+            {
+                if (value == null)
+                    _items = new List<Item>();
+                else
+                    _items = value;
+
+                    ItemsListBox.Items.Clear();
+
+                foreach (Item item in _items)
+                    ItemsListBox.Items.Add(item);
+            }
+        }
 
         /// <summary>
         /// Создает новый товар, добавляет его в список и выделяет его в списке товаров.
@@ -35,7 +55,7 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             try
             {
-                Item item = new Item("Новый товар", "Описание товара", 0);
+                Item item = new Item("Новый товар", "Описание товара", 0, Category.Electronics);
 
                 _items.Add(item);
                 ItemsListBox.Items.Add(item);
@@ -66,6 +86,8 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.Text = item.Name;
             InfoTextBox.Text = item.Info;
             CostTextBox.Text = item.Cost.ToString();
+
+            CategoryComboBox.SelectedItem = item.Category;
         }
 
         /// <summary>
@@ -233,6 +255,18 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 CostTextBox.BackColor = Color.White;
             }
+        }
+
+        /// <summary>
+        /// Обрабатывает выбор новой категории товара.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(ItemsListBox.SelectedItem is Item item &&
+                CategoryComboBox.SelectedItem is Category category)
+                item.Category = category;
         }
     }
 }

@@ -26,6 +26,23 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private List<Customer> _customers = new();
 
+
+        public List<Customer> Customers
+        {
+            get {  return _customers; }
+            set
+            {
+                if (value == null)
+                    _customers = new List<Customer>();
+                else
+                    _customers = value;
+
+                    CustomersListBox.Items.Clear();
+                foreach (Customer customer in _customers)
+                    CustomersListBox.Items.Add(customer);
+            }
+        }
+
         /// <summary>
         /// Создает нового покупателя, добавляет его в список и выделяет его в списке покупателей.
         /// </summary>
@@ -35,7 +52,7 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             try
             {
-                Customer customer = new Customer("Новый покупатель", "Адрес доставки");
+                Customer customer = new Customer("Новый покупатель", new Address());
 
                 _customers.Add(customer);
                 CustomersListBox.Items.Add(customer);
@@ -61,7 +78,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
             IDCustomerTextBox.Text = customer.Id.ToString();
             NameCustomerTextBox.Text = customer.Fullname;
-            AddressCustomerTextBox.Text = customer.Address;
+            //AddressCustomerTextBox.Text = customer.Address;
         }
 
         /// <summary>
@@ -104,30 +121,6 @@ namespace ObjectOrientedPractics.View.Tabs
         }
 
         /// <summary>
-        /// Сохраняет новый адрес выбранного покупателя.
-        /// </summary>
-        /// <param name="sender">Источник события.</param>
-        /// <param name="e">Аргумент события.</param>
-        private void AddressCustomerTextBox_Leave(object sender, EventArgs e)
-        {
-            if (CustomersListBox.SelectedItem is not Customer customer)
-                return;
-
-            try
-            {
-                customer.Address = AddressCustomerTextBox.Text;
-
-                RefreshSelectedCustomer();
-            }
-            catch (ArgumentException exception)
-            {
-                MessageBox.Show(exception.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                AddressCustomerTextBox.Text = customer.Address;
-            }
-        }
-
-        /// <summary>
         /// Удаляет выбранного покупателя из списка покупателей и очищает поля редактирования.
         /// </summary>
         /// <param name="sender">Источник события.</param>
@@ -145,7 +138,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
             IDCustomerTextBox.Clear();
             NameCustomerTextBox.Clear();
-            AddressCustomerTextBox.Clear();
+            //AddressCustomerTextBox.Clear();
         }
 
         /// <summary>
@@ -162,23 +155,6 @@ namespace ObjectOrientedPractics.View.Tabs
             else
             {
                 NameCustomerTextBox.BackColor = Color.White;
-            }
-        }
-
-        /// <summary>
-        /// Проверяет корректность адреса покупателя и подсвечивает поле при некорректном значении.
-        /// </summary>
-        /// <param name="sender">Источник события.</param>
-        /// <param name="e">Аргументы события.</param>
-        private void AddressCustomerTextBox_TextChanged(object sender, EventArgs e)
-        {
-            if (string.IsNullOrEmpty(AddressCustomerTextBox.Text) || (AddressCustomerTextBox.Text.Length > 500))
-            {
-                AddressCustomerTextBox.BackColor = Color.LightPink;
-            }
-            else
-            {
-                AddressCustomerTextBox.BackColor = Color.White;
             }
         }
     }

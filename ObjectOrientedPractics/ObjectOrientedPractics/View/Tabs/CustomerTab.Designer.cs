@@ -28,18 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Model.Address address1 = new Model.Address();
             CustomersGroupBox = new GroupBox();
             CustomersRemoveBtn = new Button();
             CustomersAddBtn = new Button();
             CustomersListBox = new ListBox();
             SelectedCustomerGroupBox = new GroupBox();
-            CustomerPanel = new Panel();
-            AddressCustomerTextBox = new TextBox();
-            label4 = new Label();
             NameCustomerTextBox = new TextBox();
             label3 = new Label();
             IDCustomerTextBox = new TextBox();
             label1 = new Label();
+            addressControl1 = new AddressControl();
             CustomersGroupBox.SuspendLayout();
             SelectedCustomerGroupBox.SuspendLayout();
             SuspendLayout();
@@ -52,7 +51,7 @@
             CustomersGroupBox.Dock = DockStyle.Left;
             CustomersGroupBox.Location = new Point(0, 0);
             CustomersGroupBox.Name = "CustomersGroupBox";
-            CustomersGroupBox.Size = new Size(450, 742);
+            CustomersGroupBox.Size = new Size(450, 814);
             CustomersGroupBox.TabIndex = 2;
             CustomersGroupBox.TabStop = false;
             CustomersGroupBox.Text = "Customers";
@@ -62,7 +61,7 @@
             CustomersRemoveBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             CustomersRemoveBtn.Location = new Point(295, 656);
             CustomersRemoveBtn.Name = "CustomersRemoveBtn";
-            CustomersRemoveBtn.Size = new Size(155, 73);
+            CustomersRemoveBtn.Size = new Size(155, 145);
             CustomersRemoveBtn.TabIndex = 2;
             CustomersRemoveBtn.Text = "Remove";
             CustomersRemoveBtn.UseVisualStyleBackColor = true;
@@ -73,7 +72,7 @@
             CustomersAddBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             CustomersAddBtn.Location = new Point(6, 656);
             CustomersAddBtn.Name = "CustomersAddBtn";
-            CustomersAddBtn.Size = new Size(155, 73);
+            CustomersAddBtn.Size = new Size(155, 145);
             CustomersAddBtn.TabIndex = 1;
             CustomersAddBtn.Text = "Add";
             CustomersAddBtn.UseVisualStyleBackColor = true;
@@ -85,61 +84,31 @@
             CustomersListBox.FormattingEnabled = true;
             CustomersListBox.Location = new Point(6, 26);
             CustomersListBox.Name = "CustomersListBox";
-            CustomersListBox.Size = new Size(438, 624);
+            CustomersListBox.Size = new Size(438, 684);
             CustomersListBox.TabIndex = 0;
             CustomersListBox.SelectedIndexChanged += CustomersListBox_SelectedIndexChanged;
             // 
             // SelectedCustomerGroupBox
             // 
             SelectedCustomerGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            SelectedCustomerGroupBox.Controls.Add(CustomerPanel);
-            SelectedCustomerGroupBox.Controls.Add(AddressCustomerTextBox);
-            SelectedCustomerGroupBox.Controls.Add(label4);
+            SelectedCustomerGroupBox.Controls.Add(addressControl1);
             SelectedCustomerGroupBox.Controls.Add(NameCustomerTextBox);
             SelectedCustomerGroupBox.Controls.Add(label3);
             SelectedCustomerGroupBox.Controls.Add(IDCustomerTextBox);
             SelectedCustomerGroupBox.Controls.Add(label1);
             SelectedCustomerGroupBox.Location = new Point(459, 3);
             SelectedCustomerGroupBox.Name = "SelectedCustomerGroupBox";
-            SelectedCustomerGroupBox.Size = new Size(400, 735);
+            SelectedCustomerGroupBox.Size = new Size(761, 807);
             SelectedCustomerGroupBox.TabIndex = 3;
             SelectedCustomerGroupBox.TabStop = false;
             SelectedCustomerGroupBox.Text = "Selected Item";
-            // 
-            // CustomerPanel
-            // 
-            CustomerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            CustomerPanel.Location = new Point(0, 286);
-            CustomerPanel.Name = "CustomerPanel";
-            CustomerPanel.Size = new Size(394, 443);
-            CustomerPanel.TabIndex = 8;
-            // 
-            // AddressCustomerTextBox
-            // 
-            AddressCustomerTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            AddressCustomerTextBox.Location = new Point(17, 175);
-            AddressCustomerTextBox.Multiline = true;
-            AddressCustomerTextBox.Name = "AddressCustomerTextBox";
-            AddressCustomerTextBox.Size = new Size(377, 105);
-            AddressCustomerTextBox.TabIndex = 7;
-            AddressCustomerTextBox.TextChanged += AddressCustomerTextBox_TextChanged;
-            AddressCustomerTextBox.Leave += AddressCustomerTextBox_Leave;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(17, 152);
-            label4.Name = "label4";
-            label4.Size = new Size(65, 20);
-            label4.TabIndex = 6;
-            label4.Text = "Address:";
             // 
             // NameCustomerTextBox
             // 
             NameCustomerTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             NameCustomerTextBox.Location = new Point(17, 109);
             NameCustomerTextBox.Name = "NameCustomerTextBox";
-            NameCustomerTextBox.Size = new Size(377, 27);
+            NameCustomerTextBox.Size = new Size(738, 27);
             NameCustomerTextBox.TabIndex = 5;
             NameCustomerTextBox.TextChanged += NameCustomerTextBox_TextChanged;
             NameCustomerTextBox.Leave += NameCustomerTextBox_Leave;
@@ -159,7 +128,7 @@
             IDCustomerTextBox.Location = new Point(77, 46);
             IDCustomerTextBox.Name = "IDCustomerTextBox";
             IDCustomerTextBox.ReadOnly = true;
-            IDCustomerTextBox.Size = new Size(160, 27);
+            IDCustomerTextBox.Size = new Size(521, 27);
             IDCustomerTextBox.TabIndex = 1;
             // 
             // label1
@@ -171,6 +140,20 @@
             label1.TabIndex = 0;
             label1.Text = "ID:";
             // 
+            // addressControl1
+            // 
+            address1.Apartment = "";
+            address1.Building = "";
+            address1.City = "";
+            address1.Country = "";
+            address1.Index = 100000;
+            address1.Street = "";
+            addressControl1.Address = address1;
+            addressControl1.Location = new Point(0, 157);
+            addressControl1.Name = "addressControl1";
+            addressControl1.Size = new Size(766, 339);
+            addressControl1.TabIndex = 6;
+            // 
             // CustomerTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -178,7 +161,7 @@
             Controls.Add(CustomersGroupBox);
             Controls.Add(SelectedCustomerGroupBox);
             Name = "CustomerTab";
-            Size = new Size(864, 742);
+            Size = new Size(1225, 814);
             CustomersGroupBox.ResumeLayout(false);
             SelectedCustomerGroupBox.ResumeLayout(false);
             SelectedCustomerGroupBox.PerformLayout();
@@ -193,13 +176,11 @@
         private Button CustomersAddBtn;
         private ListBox CustomersListBox;
         private GroupBox SelectedCustomerGroupBox;
-        private TextBox AddressCustomerTextBox;
-        private Label label4;
         private TextBox NameCustomerTextBox;
         private Label label3;
         private Label label2;
         private TextBox IDCustomerTextBox;
         private Label label1;
-        private Panel CustomerPanel;
+        private AddressControl addressControl1;
     }
 }
