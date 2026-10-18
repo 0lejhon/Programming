@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -19,6 +20,8 @@ namespace ObjectOrientedPractics.View.Tabs
         public ItemsTab()
         {
             InitializeComponent();
+
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
         }
 
         /// <summary>
@@ -35,7 +38,7 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             try
             {
-                Item item = new Item("Новый товар", "Описание товара", 0);
+                Item item = new Item("Новый товар", "Описание товара", 0, Category.Electronics);
 
                 _items.Add(item);
                 ItemsListBox.Items.Add(item);
@@ -66,6 +69,8 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.Text = item.Name;
             InfoTextBox.Text = item.Info;
             CostTextBox.Text = item.Cost.ToString();
+
+            CategoryComboBox.SelectedItem = item.Category;
         }
 
         /// <summary>
@@ -233,6 +238,13 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 CostTextBox.BackColor = Color.White;
             }
+        }
+
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(ItemsListBox.SelectedItem is Item item &&
+                CategoryComboBox.SelectedItem is Category category)
+                item.Category = category;
         }
     }
 }

@@ -33,6 +33,8 @@
             ItemsAddBtn = new Button();
             ItemsListBox = new ListBox();
             SelectedItemGroupBox = new GroupBox();
+            CategoryComboBox = new ComboBox();
+            label5 = new Label();
             InfoTextBox = new TextBox();
             label4 = new Label();
             NameTextBox = new TextBox();
@@ -93,6 +95,8 @@
             // SelectedItemGroupBox
             // 
             SelectedItemGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SelectedItemGroupBox.Controls.Add(CategoryComboBox);
+            SelectedItemGroupBox.Controls.Add(label5);
             SelectedItemGroupBox.Controls.Add(InfoTextBox);
             SelectedItemGroupBox.Controls.Add(label4);
             SelectedItemGroupBox.Controls.Add(NameTextBox);
@@ -108,10 +112,28 @@
             SelectedItemGroupBox.TabStop = false;
             SelectedItemGroupBox.Text = "Selected Item";
             // 
+            // CategoryComboBox
+            // 
+            CategoryComboBox.FormattingEnabled = true;
+            CategoryComboBox.Location = new Point(104, 144);
+            CategoryComboBox.Name = "CategoryComboBox";
+            CategoryComboBox.Size = new Size(160, 28);
+            CategoryComboBox.TabIndex = 9;
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(17, 152);
+            label5.Name = "label5";
+            label5.Size = new Size(72, 20);
+            label5.TabIndex = 8;
+            label5.Text = "Category:";
+            // 
             // InfoTextBox
             // 
             InfoTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            InfoTextBox.Location = new Point(17, 344);
+            InfoTextBox.Location = new Point(17, 407);
             InfoTextBox.Multiline = true;
             InfoTextBox.Name = "InfoTextBox";
             InfoTextBox.Size = new Size(364, 194);
@@ -122,7 +144,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(17, 312);
+            label4.Location = new Point(17, 375);
             label4.Name = "label4";
             label4.Size = new Size(88, 20);
             label4.TabIndex = 6;
@@ -131,7 +153,7 @@
             // NameTextBox
             // 
             NameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            NameTextBox.Location = new Point(17, 180);
+            NameTextBox.Location = new Point(17, 243);
             NameTextBox.Multiline = true;
             NameTextBox.Name = "NameTextBox";
             NameTextBox.Size = new Size(364, 98);
@@ -142,7 +164,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(17, 148);
+            label3.Location = new Point(17, 211);
             label3.Name = "label3";
             label3.Size = new Size(52, 20);
             label3.TabIndex = 4;
@@ -151,7 +173,7 @@
             // CostTextBox
             // 
             CostTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            CostTextBox.Location = new Point(77, 95);
+            CostTextBox.Location = new Point(104, 95);
             CostTextBox.Name = "CostTextBox";
             CostTextBox.Size = new Size(160, 27);
             CostTextBox.TabIndex = 3;
@@ -170,7 +192,7 @@
             // IDTextBox
             // 
             IDTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            IDTextBox.Location = new Point(77, 46);
+            IDTextBox.Location = new Point(104, 46);
             IDTextBox.Name = "IDTextBox";
             IDTextBox.ReadOnly = true;
             IDTextBox.Size = new Size(160, 27);
@@ -214,5 +236,7 @@
         private TextBox InfoTextBox;
         private Label label4;
         private TextBox NameTextBox;
+        private Label label5;
+        private ComboBox CategoryComboBox;
     }
 }

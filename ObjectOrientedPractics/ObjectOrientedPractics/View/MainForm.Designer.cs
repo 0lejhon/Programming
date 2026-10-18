@@ -30,9 +30,9 @@
         {
             tabControl1 = new TabControl();
             ItemsTabPage = new TabPage();
-            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             CustomersTabPage = new TabPage();
             customerTab1 = new ObjectOrientedPractics.View.Tabs.CustomerTab();
+            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             tabControl1.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
@@ -60,21 +60,13 @@
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
             // 
-            // itemsTab1
-            // 
-            itemsTab1.Dock = DockStyle.Fill;
-            itemsTab1.Location = new Point(3, 3);
-            itemsTab1.Name = "itemsTab1";
-            itemsTab1.Size = new Size(858, 734);
-            itemsTab1.TabIndex = 0;
-            // 
             // CustomersTabPage
             // 
             CustomersTabPage.Controls.Add(customerTab1);
             CustomersTabPage.Location = new Point(4, 29);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3);
-            CustomersTabPage.Size = new Size(1892, 740);
+            CustomersTabPage.Size = new Size(864, 740);
             CustomersTabPage.TabIndex = 2;
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
@@ -84,8 +76,15 @@
             customerTab1.Dock = DockStyle.Fill;
             customerTab1.Location = new Point(3, 3);
             customerTab1.Name = "customerTab1";
-            customerTab1.Size = new Size(1886, 734);
+            customerTab1.Size = new Size(858, 734);
             customerTab1.TabIndex = 0;
+            // 
+            // itemsTab1
+            // 
+            itemsTab1.Location = new Point(0, 0);
+            itemsTab1.Name = "itemsTab1";
+            itemsTab1.Size = new Size(864, 744);
+            itemsTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -107,8 +106,8 @@
 
         private TabControl tabControl1;
         private TabPage ItemsTabPage;
-        private View.Tabs.ItemsTab itemsTab1;
         private TabPage CustomersTabPage;
         private View.Tabs.CustomerTab customerTab1;
+        private View.Tabs.ItemsTab itemsTab1;
     }
 }
