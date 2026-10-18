@@ -26,6 +26,23 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private List<Customer> _customers = new();
 
+
+        public List<Customer> Customers
+        {
+            get {  return _customers; }
+            set
+            {
+                if (value == null)
+                    _customers = new List<Customer>();
+                else
+                    _customers = value;
+
+                    CustomersListBox.Items.Clear();
+                foreach (Customer customer in _customers)
+                    CustomersListBox.Items.Add(customer);
+            }
+        }
+
         /// <summary>
         /// Создает нового покупателя, добавляет его в список и выделяет его в списке покупателей.
         /// </summary>

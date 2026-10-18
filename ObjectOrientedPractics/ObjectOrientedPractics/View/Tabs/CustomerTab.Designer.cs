@@ -146,7 +146,7 @@
             address1.Building = "";
             address1.City = "";
             address1.Country = "";
-            address1.Index = 0;
+            address1.Index = 100000;
             address1.Street = "";
             addressControl1.Address = address1;
             addressControl1.Location = new Point(0, 157);

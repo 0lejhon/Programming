@@ -35,7 +35,10 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             set
             {
-                _address = value ?? new Address();
+                if (value == null)
+                    _address = new Address();
+                else
+                    _address = value;
                 UpdateControls();
             }
         }

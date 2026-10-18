@@ -29,6 +29,23 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private List<Item> _items = new();
 
+        public List<Item> Items
+        {
+            get { return _items; }
+            set
+            {
+                if (value == null)
+                    _items = new List<Item>();
+                else
+                    _items = value;
+
+                    ItemsListBox.Items.Clear();
+
+                foreach (Item item in _items)
+                    ItemsListBox.Items.Add(item);
+            }
+        }
+
         /// <summary>
         /// Создает новый товар, добавляет его в список и выделяет его в списке товаров.
         /// </summary>
