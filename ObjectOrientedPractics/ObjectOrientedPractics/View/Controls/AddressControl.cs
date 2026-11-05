@@ -24,7 +24,7 @@ namespace ObjectOrientedPractics.View.Tabs
         private Address _address = new Address();
 
         /// <summary>
-        /// возвращает и задает отображаей и редактируемый адрес.
+        /// Возвращает и задает отображаей и редактируемый адрес.
         /// </summary>
         public Address Address
         {
@@ -35,6 +35,8 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             set
             {
+                UpdateAddress();
+
                 if (value == null)
                     _address = new Address();
                 else

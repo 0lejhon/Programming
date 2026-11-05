@@ -52,7 +52,7 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             try
             {
-                Customer customer = new Customer("Новый покупатель", new Address());
+                Customer customer = new Customer("Новый покупатель");
 
                 _customers.Add(customer);
                 CustomersListBox.Items.Add(customer);
@@ -78,7 +78,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
             IDCustomerTextBox.Text = customer.Id.ToString();
             NameCustomerTextBox.Text = customer.Fullname;
-            //AddressCustomerTextBox.Text = customer.Address;
+            addressControl1.Address = customer.Address;
         }
 
         /// <summary>
@@ -138,7 +138,6 @@ namespace ObjectOrientedPractics.View.Tabs
 
             IDCustomerTextBox.Clear();
             NameCustomerTextBox.Clear();
-            //AddressCustomerTextBox.Clear();
         }
 
         /// <summary>

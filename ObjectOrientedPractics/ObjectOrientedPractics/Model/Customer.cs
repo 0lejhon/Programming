@@ -17,6 +17,8 @@ namespace ObjectOrientedPractics.Model
         private string _fullname;
         private Address _address;
 
+        private Cart _cart;
+
         /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
         /// </summary>
@@ -46,6 +48,15 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
+        /// Возвращает и задает корзину покупателя.
+        /// </summary>
+        public Cart Cart
+        {
+            get { return _cart; }
+            set { _cart = value; }
+        }
+
+        /// <summary>
         /// Возвращает строковое представление покупателя.
         /// </summary>
         /// <returns>ФИО покупателя..</returns>
@@ -58,13 +69,15 @@ namespace ObjectOrientedPractics.Model
         /// Создает экземпляр класса <see cref="Customer"/>.
         /// </summary>
         /// <param name="fullname">ФИО покупателя.</param>
-        /// <param name="address">Адрес покупателя.</param>
-        public Customer(string fullname, Address address)
+        public Customer(string fullname)
         {
             Fullname = fullname;
-            Address = address;
+            Address = new Address();
 
             _id = IdGenerator.GetNextId();
+
+            _cart = new Cart();
         }
     }
-}
+} 
+

@@ -9,7 +9,7 @@ namespace ObjectOrientedPractics.Model
 {
     public class Address
     {
-        private int _index;
+        private int _index = 100000;
         private string _country;
         private string _city;
         private string _street;
