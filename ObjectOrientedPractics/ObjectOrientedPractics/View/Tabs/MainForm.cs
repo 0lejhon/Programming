@@ -16,7 +16,16 @@ namespace ObjectOrientedPractics
 
             itemsTab1.Items = _store.Items;
             customerTab1.Customers = _store.Customers;
+
+            cartsTab1.Items = _store.Items;
+            cartsTab1.Customers = _store.Customers;
+            cartsTab1.RefreshData();
         }
 
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabControl1.SelectedIndex == 2)
+                cartsTab1.RefreshData();
+        }
     }
 }

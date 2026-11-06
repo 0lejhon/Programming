@@ -28,26 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             tabControl1 = new TabControl();
             ItemsTabPage = new TabPage();
+            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             CustomersTabPage = new TabPage();
             customerTab1 = new ObjectOrientedPractics.View.Tabs.CustomerTab();
-            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
+            CartTabPage = new TabPage();
+            cartsTab1 = new ObjectOrientedPractics.View.Tabs.CartsTab();
             tabControl1.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
+            CartTabPage.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
             // 
             tabControl1.Controls.Add(ItemsTabPage);
             tabControl1.Controls.Add(CustomersTabPage);
+            tabControl1.Controls.Add(CartTabPage);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(872, 773);
             tabControl1.TabIndex = 0;
+            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
             // ItemsTabPage
             // 
@@ -59,6 +65,13 @@
             ItemsTabPage.TabIndex = 1;
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
+            // 
+            // itemsTab1
+            // 
+            itemsTab1.Location = new Point(0, 0);
+            itemsTab1.Name = "itemsTab1";
+            itemsTab1.Size = new Size(864, 744);
+            itemsTab1.TabIndex = 0;
             // 
             // CustomersTabPage
             // 
@@ -79,12 +92,24 @@
             customerTab1.Size = new Size(858, 734);
             customerTab1.TabIndex = 0;
             // 
-            // itemsTab1
+            // CartTabPage
             // 
-            itemsTab1.Location = new Point(0, 0);
-            itemsTab1.Name = "itemsTab1";
-            itemsTab1.Size = new Size(864, 744);
-            itemsTab1.TabIndex = 0;
+            CartTabPage.Controls.Add(cartsTab1);
+            CartTabPage.Location = new Point(4, 29);
+            CartTabPage.Name = "CartTabPage";
+            CartTabPage.Size = new Size(864, 740);
+            CartTabPage.TabIndex = 3;
+            CartTabPage.Text = "Cart";
+            CartTabPage.UseVisualStyleBackColor = true;
+            // 
+            // cartsTab1
+            // 
+            cartsTab1.Customers = null;
+            cartsTab1.Items = null;
+            cartsTab1.Location = new Point(3, 3);
+            cartsTab1.Name = "cartsTab1";
+            cartsTab1.Size = new Size(865, 741);
+            cartsTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -99,6 +124,7 @@
             tabControl1.ResumeLayout(false);
             ItemsTabPage.ResumeLayout(false);
             CustomersTabPage.ResumeLayout(false);
+            CartTabPage.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -109,5 +135,7 @@
         private TabPage CustomersTabPage;
         private View.Tabs.CustomerTab customerTab1;
         private View.Tabs.ItemsTab itemsTab1;
+        private TabPage CartTabPage;
+        private View.Tabs.CartsTab cartsTab1;
     }
 }

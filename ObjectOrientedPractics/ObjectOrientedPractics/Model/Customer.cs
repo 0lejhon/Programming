@@ -19,6 +19,8 @@ namespace ObjectOrientedPractics.Model
 
         private Cart _cart;
 
+        private List<Order> _orders;
+
         /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
         /// </summary>
@@ -57,6 +59,15 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
+        /// Возвращает и задает списко заказов покупателя.
+        /// </summary>
+        public List<Order> Orders
+        {
+            get { return _orders; }
+            set { _orders = value; }
+        }
+
+        /// <summary>
         /// Возвращает строковое представление покупателя.
         /// </summary>
         /// <returns>ФИО покупателя..</returns>
@@ -77,6 +88,7 @@ namespace ObjectOrientedPractics.Model
             _id = IdGenerator.GetNextId();
 
             _cart = new Cart();
+            _orders = new List<Order>();
         }
     }
 } 
