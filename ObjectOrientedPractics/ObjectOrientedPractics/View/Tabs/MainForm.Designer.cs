@@ -36,10 +36,13 @@
             customerTab1 = new ObjectOrientedPractics.View.Tabs.CustomerTab();
             CartTabPage = new TabPage();
             cartsTab1 = new ObjectOrientedPractics.View.Tabs.CartsTab();
+            OrdersTabPage = new TabPage();
+            ordersTab1 = new ObjectOrientedPractics.View.Tabs.OrdersTab();
             tabControl1.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
             CartTabPage.SuspendLayout();
+            OrdersTabPage.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -47,11 +50,12 @@
             tabControl1.Controls.Add(ItemsTabPage);
             tabControl1.Controls.Add(CustomersTabPage);
             tabControl1.Controls.Add(CartTabPage);
+            tabControl1.Controls.Add(OrdersTabPage);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(872, 773);
+            tabControl1.Size = new Size(982, 773);
             tabControl1.TabIndex = 0;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
@@ -111,11 +115,28 @@
             cartsTab1.Size = new Size(865, 741);
             cartsTab1.TabIndex = 0;
             // 
+            // OrdersTabPage
+            // 
+            OrdersTabPage.Controls.Add(ordersTab1);
+            OrdersTabPage.Location = new Point(4, 29);
+            OrdersTabPage.Name = "OrdersTabPage";
+            OrdersTabPage.Size = new Size(974, 740);
+            OrdersTabPage.TabIndex = 4;
+            OrdersTabPage.Text = "Orders";
+            OrdersTabPage.UseVisualStyleBackColor = true;
+            // 
+            // ordersTab1
+            // 
+            ordersTab1.Location = new Point(0, 0);
+            ordersTab1.Name = "ordersTab1";
+            ordersTab1.Size = new Size(978, 744);
+            ordersTab1.TabIndex = 0;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(872, 773);
+            ClientSize = new Size(982, 773);
             Controls.Add(tabControl1);
             MaximumSize = new Size(1000, 840);
             MinimumSize = new Size(800, 800);
@@ -125,6 +146,7 @@
             ItemsTabPage.ResumeLayout(false);
             CustomersTabPage.ResumeLayout(false);
             CartTabPage.ResumeLayout(false);
+            OrdersTabPage.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -137,5 +159,7 @@
         private View.Tabs.ItemsTab itemsTab1;
         private TabPage CartTabPage;
         private View.Tabs.CartsTab cartsTab1;
+        private TabPage OrdersTabPage;
+        private View.Tabs.OrdersTab ordersTab1;
     }
 }

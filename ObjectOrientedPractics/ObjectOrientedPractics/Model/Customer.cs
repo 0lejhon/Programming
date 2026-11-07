@@ -45,8 +45,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public Address Address
         {
-            get { return _address; } 
-            set { _address = value; }
+            get { return _address; }
         }
 
         /// <summary>
@@ -83,7 +82,7 @@ namespace ObjectOrientedPractics.Model
         public Customer(string fullname)
         {
             Fullname = fullname;
-            Address = new Address();
+            _address = new Address();
 
             _id = IdGenerator.GetNextId();
 

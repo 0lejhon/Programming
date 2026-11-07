@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using Microsoft.VisualBasic.Devices;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -107,6 +108,11 @@ namespace ObjectOrientedPractics.Model
             Street = string.Empty;
             Building = string.Empty;
             Apartment = string.Empty;
+        }
+
+        public override string ToString()
+        {
+            return $"{Index}, {Country}, {City}, {Street}, {Building}, {Apartment}";
         }
 
         /// <summary>
