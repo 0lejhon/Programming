@@ -93,7 +93,7 @@ namespace ObjectOrientedPractics.Model
             get { return _apartment; }
             set
             {
-                ValueValidator.AssertStringOnLength(value, 10, nameof(_apartment));
+                ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
                 _apartment = value;
             }
         }
