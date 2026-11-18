@@ -74,6 +74,15 @@ namespace ObjectOrientedPractics.Model
             }
         }
 
+        public Order()
+        {
+            _id = IdGenerator.GetNextId();
+            _creationDate = DateTime.Now;
+            _address = new Address();
+            _items = new List<Item>();
+            _status = OrderStatus.New;
+        }
+
         /// <summary>
         /// Создает заказ.
         /// </summary>

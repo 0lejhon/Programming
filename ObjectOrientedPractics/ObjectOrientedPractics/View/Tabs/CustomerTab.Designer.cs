@@ -28,17 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Model.Address address1 = new Model.Address();
             CustomersGroupBox = new GroupBox();
             CustomersRemoveBtn = new Button();
             CustomersAddBtn = new Button();
             CustomersListBox = new ListBox();
             SelectedCustomerGroupBox = new GroupBox();
+            addressControl1 = new AddressControl();
             NameCustomerTextBox = new TextBox();
             label3 = new Label();
             IDCustomerTextBox = new TextBox();
             label1 = new Label();
-            addressControl1 = new AddressControl();
             CustomersGroupBox.SuspendLayout();
             SelectedCustomerGroupBox.SuspendLayout();
             SuspendLayout();
@@ -103,6 +102,13 @@
             SelectedCustomerGroupBox.TabStop = false;
             SelectedCustomerGroupBox.Text = "Selected Item";
             // 
+            // addressControl1
+            // 
+            addressControl1.Location = new Point(0, 157);
+            addressControl1.Name = "addressControl1";
+            addressControl1.Size = new Size(766, 339);
+            addressControl1.TabIndex = 6;
+            // 
             // NameCustomerTextBox
             // 
             NameCustomerTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
@@ -139,20 +145,6 @@
             label1.Size = new Size(27, 20);
             label1.TabIndex = 0;
             label1.Text = "ID:";
-            // 
-            // addressControl1
-            // 
-            address1.Apartment = "";
-            address1.Building = "";
-            address1.City = "";
-            address1.Country = "";
-            address1.Index = 100000;
-            address1.Street = "";
-            addressControl1.Address = address1;
-            addressControl1.Location = new Point(0, 157);
-            addressControl1.Name = "addressControl1";
-            addressControl1.Size = new Size(766, 339);
-            addressControl1.TabIndex = 6;
             // 
             // CustomerTab
             // 

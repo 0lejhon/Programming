@@ -21,6 +21,8 @@ namespace ObjectOrientedPractics.Model
 
         private List<Order> _orders;
 
+        private bool _isPriority;
+
         /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
         /// </summary>
@@ -64,6 +66,12 @@ namespace ObjectOrientedPractics.Model
         {
             get { return _orders; }
             set { _orders = value; }
+        }
+
+        public bool IsPriority
+        {
+            get { return _isPriority; }
+            set { _isPriority = value; }
         }
 
         /// <summary>
