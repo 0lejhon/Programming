@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model.Enums
 {
+    /// <summary>
+    /// Перечисление категорий товара.
+    /// </summary>
     public enum Category
     {
         Electronics,

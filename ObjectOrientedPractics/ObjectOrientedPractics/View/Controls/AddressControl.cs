@@ -18,13 +18,10 @@ namespace ObjectOrientedPractics.View.Tabs
             InitializeComponent();
         }
 
-        /// <summary>
-        /// Хранит редактируемый адрес.
-        /// </summary>
-        private Address _address = new Address();
+        private Address _address;
 
         /// <summary>
-        /// возвращает и задает отображаей и редактируемый адрес.
+        /// Возвращает и задает отображает и редактируемый адрес.
         /// </summary>
         public Address Address
         {
@@ -35,12 +32,29 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             set
             {
-                if (value == null)
-                    _address = new Address();
-                else
-                    _address = value;
+                _address = value;
+
+                if (_address == null)
+                {
+                    ClearFields();
+                    return;
+                }
+
                 UpdateControls();
             }
+        }
+
+        /// <summary>
+        /// Очищает текстовые поля адреса.
+        /// </summary>
+        private void ClearFields()
+        {
+            IndexTextBox.Clear();
+            CountryTextBox.Clear();
+            CityTextBox.Clear();
+            StreetTextBox.Clear();
+            BuildingTextBox.Clear();
+            ApartmentTextBox.Clear();
         }
 
         /// <summary>
@@ -88,8 +102,15 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void IndexTextBox_TextChanged(object sender, EventArgs e)
         {
-            bool isCorrect = int.TryParse(IndexTextBox.Text, out int index) &&
-                (index >= 100000 && index <= 999999);
+            if (_address == null)
+                return;
+
+            bool isCorrect = int.TryParse(IndexTextBox.Text, out int index) && index >= 100000 && index <= 999999;
+
+            if (isCorrect)
+            {
+                _address.Index = index;
+            }
 
             SetFieldState(IndexTextBox, isCorrect);
         }
@@ -120,8 +141,17 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void CountryTextBox_TextChanged(object sender, EventArgs e)
         {
-            SetFieldState(CountryTextBox,
-                CountryTextBox.Text.Length > 0 && CountryTextBox.Text.Length <= 50);
+            if(_address == null)
+                return;
+
+            bool isCorrect = CountryTextBox.Text.Length > 0 && CountryTextBox.Text.Length <= 50;
+
+            if (isCorrect)
+            {
+                _address.Country = CountryTextBox.Text;
+            }
+
+            SetFieldState(CountryTextBox, isCorrect);
         }
 
         /// <summary>
@@ -131,8 +161,17 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void CityTextBox_TextChanged(object sender, EventArgs e)
         {
-            SetFieldState(CityTextBox,
-                CityTextBox.Text.Length > 0 && CityTextBox.Text.Length <= 50);
+            if (_address == null)
+                return;
+
+            bool isCorrect = CityTextBox.Text.Length > 0 && CityTextBox.Text.Length <= 50;
+
+            if (isCorrect)
+            {
+                _address.City = CityTextBox.Text;
+            }
+
+            SetFieldState(CityTextBox, isCorrect);
         }
 
         /// <summary>
@@ -142,8 +181,17 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void StreetTextBox_TextChanged(object sender, EventArgs e)
         {
-            SetFieldState(StreetTextBox,
-                StreetTextBox.Text.Length > 0 && StreetTextBox.Text.Length <= 100);
+            if (_address == null)
+                return;
+
+            bool isCorrect = StreetTextBox.Text.Length > 0 && StreetTextBox.Text.Length <= 100;
+
+            if (isCorrect)
+            {
+                _address.Street = StreetTextBox.Text;
+            }
+
+            SetFieldState(StreetTextBox, isCorrect);
         }
 
         /// <summary>
@@ -153,8 +201,17 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void BuildingTextBox_TextChanged(object sender, EventArgs e)
         {
-            SetFieldState(BuildingTextBox,
-                BuildingTextBox.Text.Length > 0 && BuildingTextBox.Text.Length <= 10);
+            if (_address == null)
+                return;
+
+            bool isCorrect = BuildingTextBox.Text.Length > 0 && BuildingTextBox.Text.Length <= 10;
+
+            if (isCorrect)
+            {
+                _address.Building = BuildingTextBox.Text;
+            }
+
+            SetFieldState(BuildingTextBox, isCorrect);
         }
 
         /// <summary>
@@ -164,8 +221,17 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void ApartmentTextBox_TextChanged(object sender, EventArgs e)
         {
-             SetFieldState(ApartmentTextBox,
-                 ApartmentTextBox.Text.Length > 0 && ApartmentTextBox.Text.Length <= 10);
+            if (_address == null)
+                return;
+
+            bool isCorrect = ApartmentTextBox.Text.Length > 0 && ApartmentTextBox.Text.Length <= 10;
+
+            if (isCorrect)
+            {
+                _address.Apartment = ApartmentTextBox.Text;
+            }
+
+            SetFieldState(ApartmentTextBox, isCorrect);
         }
     }
 }

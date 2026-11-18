@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using Microsoft.VisualBasic.Devices;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace ObjectOrientedPractics.Model
 {
     public class Address
     {
-        private int _index;
+        private int _index = 100000;
         private string _country;
         private string _city;
         private string _street;
@@ -92,7 +93,7 @@ namespace ObjectOrientedPractics.Model
             get { return _apartment; }
             set
             {
-                ValueValidator.AssertStringOnLength(value, 10, nameof(_apartment));
+                ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
                 _apartment = value;
             }
         }
@@ -107,6 +108,11 @@ namespace ObjectOrientedPractics.Model
             Street = string.Empty;
             Building = string.Empty;
             Apartment = string.Empty;
+        }
+
+        public override string ToString()
+        {
+            return $"{Index}, {Country}, {City}, {Street}, {Building}, {Apartment}";
         }
 
         /// <summary>
