@@ -38,11 +38,14 @@
             cartsTab1 = new ObjectOrientedPractics.View.Tabs.CartsTab();
             OrdersTabPage = new TabPage();
             ordersTab1 = new ObjectOrientedPractics.View.Tabs.OrdersTab();
+            priorityOrdersTabPage = new TabPage();
+            priorityOrdersTab1 = new ObjectOrientedPractics.View.Tabs.PriorityOrdersTab();
             tabControl1.SuspendLayout();
             ItemsTabPage.SuspendLayout();
             CustomersTabPage.SuspendLayout();
             CartTabPage.SuspendLayout();
             OrdersTabPage.SuspendLayout();
+            priorityOrdersTabPage.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -51,6 +54,7 @@
             tabControl1.Controls.Add(CustomersTabPage);
             tabControl1.Controls.Add(CartTabPage);
             tabControl1.Controls.Add(OrdersTabPage);
+            tabControl1.Controls.Add(priorityOrdersTabPage);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
@@ -65,7 +69,7 @@
             ItemsTabPage.Location = new Point(4, 29);
             ItemsTabPage.Name = "ItemsTabPage";
             ItemsTabPage.Padding = new Padding(3);
-            ItemsTabPage.Size = new Size(864, 740);
+            ItemsTabPage.Size = new Size(974, 740);
             ItemsTabPage.TabIndex = 1;
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
@@ -83,7 +87,7 @@
             CustomersTabPage.Location = new Point(4, 29);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3);
-            CustomersTabPage.Size = new Size(864, 740);
+            CustomersTabPage.Size = new Size(974, 740);
             CustomersTabPage.TabIndex = 2;
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
@@ -93,7 +97,7 @@
             customerTab1.Dock = DockStyle.Fill;
             customerTab1.Location = new Point(3, 3);
             customerTab1.Name = "customerTab1";
-            customerTab1.Size = new Size(858, 734);
+            customerTab1.Size = new Size(968, 734);
             customerTab1.TabIndex = 0;
             // 
             // CartTabPage
@@ -101,7 +105,7 @@
             CartTabPage.Controls.Add(cartsTab1);
             CartTabPage.Location = new Point(4, 29);
             CartTabPage.Name = "CartTabPage";
-            CartTabPage.Size = new Size(864, 740);
+            CartTabPage.Size = new Size(974, 740);
             CartTabPage.TabIndex = 3;
             CartTabPage.Text = "Cart";
             CartTabPage.UseVisualStyleBackColor = true;
@@ -127,10 +131,30 @@
             // 
             // ordersTab1
             // 
+            ordersTab1.Customers = null;
             ordersTab1.Location = new Point(0, 0);
             ordersTab1.Name = "ordersTab1";
             ordersTab1.Size = new Size(978, 744);
             ordersTab1.TabIndex = 0;
+            // 
+            // priorityOrdersTabPage
+            // 
+            priorityOrdersTabPage.Controls.Add(priorityOrdersTab1);
+            priorityOrdersTabPage.Location = new Point(4, 29);
+            priorityOrdersTabPage.Name = "priorityOrdersTabPage";
+            priorityOrdersTabPage.Padding = new Padding(3);
+            priorityOrdersTabPage.Size = new Size(974, 740);
+            priorityOrdersTabPage.TabIndex = 5;
+            priorityOrdersTabPage.Text = "Priority Orders";
+            priorityOrdersTabPage.UseVisualStyleBackColor = true;
+            // 
+            // priorityOrdersTab1
+            // 
+            priorityOrdersTab1.Items = null;
+            priorityOrdersTab1.Location = new Point(-4, 0);
+            priorityOrdersTab1.Name = "priorityOrdersTab1";
+            priorityOrdersTab1.Size = new Size(978, 744);
+            priorityOrdersTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -147,6 +171,7 @@
             CustomersTabPage.ResumeLayout(false);
             CartTabPage.ResumeLayout(false);
             OrdersTabPage.ResumeLayout(false);
+            priorityOrdersTabPage.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -161,5 +186,7 @@
         private View.Tabs.CartsTab cartsTab1;
         private TabPage OrdersTabPage;
         private View.Tabs.OrdersTab ordersTab1;
+        private TabPage priorityOrdersTabPage;
+        private View.Tabs.PriorityOrdersTab priorityOrdersTab1;
     }
 }

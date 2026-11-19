@@ -134,7 +134,7 @@
             IDCustomerTextBox.Location = new Point(77, 46);
             IDCustomerTextBox.Name = "IDCustomerTextBox";
             IDCustomerTextBox.ReadOnly = true;
-            IDCustomerTextBox.Size = new Size(521, 27);
+            IDCustomerTextBox.Size = new Size(280, 27);
             IDCustomerTextBox.TabIndex = 1;
             // 
             // label1

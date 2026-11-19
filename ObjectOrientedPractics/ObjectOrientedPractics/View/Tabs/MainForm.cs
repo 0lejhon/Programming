@@ -1,4 +1,5 @@
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.View.Tabs;
 using System.Drawing.Text;
 
 namespace ObjectOrientedPractics
@@ -8,11 +9,18 @@ namespace ObjectOrientedPractics
 
         private Store _store;
 
+        private PriorityOrdersTab _priorityOrdersTab;
+
         public MainForm()
         {
             InitializeComponent();
 
             _store = new Store();
+
+            _priorityOrdersTab = new PriorityOrdersTab();
+            _priorityOrdersTab.Items = _store.Items;
+
+            priorityOrdersTab1.Controls.Add(_priorityOrdersTab);
 
             itemsTab1.Items = _store.Items;
             customerTab1.Customers = _store.Customers;
