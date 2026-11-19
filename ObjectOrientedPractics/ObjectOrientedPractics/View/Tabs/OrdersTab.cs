@@ -20,11 +20,15 @@ namespace ObjectOrientedPractics.View.Tabs
 
             InitializeOrdersGrid();
             InitializeStatusComboBox();
+
+            InitializeDeliveryTimeComboBox();
         }
 
         private List<Customer> _customers;
         private List<Order> _orders;
         private Order _currentOrder;
+
+        private PriorityOrder _currentPriorityOrder;
 
         public List<Customer> Customers
         {
@@ -115,6 +119,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (index < 0 || index >= _orders.Count) return;
 
             _currentOrder = _orders[index];
+            _currentPriorityOrder = null;
 
             OrdersIdTextBox.Text = _currentOrder.Id.ToString();
             OrdersDateTextBox.Text = _currentOrder.CreationDate.ToString();
@@ -128,6 +133,17 @@ namespace ObjectOrientedPractics.View.Tabs
                 OrdersItemsListBox.Items.Add(item);
 
             OrdersStatusComboBox.SelectedItem = _currentOrder.Status;
+
+            if (_currentOrder is PriorityOrder priorityOrder)
+            {
+                _currentPriorityOrder = priorityOrder;
+
+                DeliveryPanel.Visible = true;
+
+                DeliveryTimeComboBox.SelectedItem = priorityOrder.DesiredDeliveryTime;
+            }
+            else
+                DeliveryPanel.Visible = false;
         }
 
         private void OrdersStatusComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -140,6 +156,23 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 OrdersDataGridView.CurrentRow.Cells["Status"].Value = _currentOrder.Status;
             }
+        }
+
+        private void InitializeDeliveryTimeComboBox()
+        {
+            DeliveryTimeComboBox.Items.Clear();
+
+            foreach (DeliveryTime deliveryTime in Enum.GetValues(typeof(DeliveryTime)))
+                DeliveryTimeComboBox.Items.Add(deliveryTime);
+        }
+
+        private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_currentPriorityOrder == null) return;
+
+            if (DeliveryTimeComboBox.SelectedItem == null) return;
+
+            _currentPriorityOrder.DesiredDeliveryTime = (DeliveryTime)DeliveryTimeComboBox.SelectedItem;
         }
     }
 }

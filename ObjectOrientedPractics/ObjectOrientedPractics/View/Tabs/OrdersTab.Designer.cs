@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Model.Address address3 = new Model.Address();
             OrdersDataGridView = new DataGridView();
             label1 = new Label();
             groupBox1 = new GroupBox();
@@ -43,9 +42,13 @@
             OrderAmountLabel = new Label();
             label5 = new Label();
             OrdersItemsListBox = new ListBox();
+            DeliveryPanel = new Panel();
+            DeliveryTimeComboBox = new ComboBox();
+            label6 = new Label();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
+            DeliveryPanel.SuspendLayout();
             SuspendLayout();
             // 
             // OrdersDataGridView
@@ -136,13 +139,6 @@
             // 
             // addressControl1
             // 
-            address3.Apartment = "";
-            address3.Building = "";
-            address3.City = "";
-            address3.Country = "";
-            address3.Index = 100000;
-            address3.Street = "";
-            addressControl1.Address = address3;
             addressControl1.Location = new Point(504, 166);
             addressControl1.Name = "addressControl1";
             addressControl1.Size = new Size(724, 337);
@@ -187,10 +183,40 @@
             OrdersItemsListBox.Size = new Size(718, 124);
             OrdersItemsListBox.TabIndex = 0;
             // 
+            // DeliveryPanel
+            // 
+            DeliveryPanel.Controls.Add(DeliveryTimeComboBox);
+            DeliveryPanel.Controls.Add(label6);
+            DeliveryPanel.Location = new Point(863, 25);
+            DeliveryPanel.Name = "DeliveryPanel";
+            DeliveryPanel.Size = new Size(365, 135);
+            DeliveryPanel.TabIndex = 5;
+            DeliveryPanel.Visible = false;
+            // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(112, 17);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(241, 28);
+            DeliveryTimeComboBox.TabIndex = 3;
+            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(3, 21);
+            label6.Name = "label6";
+            label6.Size = new Size(103, 20);
+            label6.TabIndex = 2;
+            label6.Text = "Delivery Time:";
+            // 
             // OrdersTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(DeliveryPanel);
             Controls.Add(groupBox2);
             Controls.Add(addressControl1);
             Controls.Add(groupBox1);
@@ -203,6 +229,8 @@
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
+            DeliveryPanel.ResumeLayout(false);
+            DeliveryPanel.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -223,5 +251,8 @@
         private ListBox OrdersItemsListBox;
         private Label label5;
         private Label OrderAmountLabel;
+        private Panel DeliveryPanel;
+        private ComboBox DeliveryTimeComboBox;
+        private Label label6;
     }
 }

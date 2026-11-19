@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -157,7 +158,16 @@ namespace ObjectOrientedPractics.View.Tabs
 
             int id = GenerateOrderId();
 
-            Order order = new Order(id, _currentCustomer.Address, orderItem, Model.Enums.OrderStatus.New);
+            Order order;
+
+            if (_currentCustomer.IsPriority)
+            {
+                order = new PriorityOrder(id, _currentCustomer.Address, orderItem, OrderStatus.New, DateTime.Today, DeliveryTime.From9To11);
+            }
+            else
+            {
+                order = new Order(id, _currentCustomer.Address, orderItem, OrderStatus.New);
+            }
 
             _currentCustomer.Orders.Add(order);
 

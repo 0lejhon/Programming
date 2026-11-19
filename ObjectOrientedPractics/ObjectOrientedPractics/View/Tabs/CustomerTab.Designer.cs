@@ -33,6 +33,7 @@
             CustomersAddBtn = new Button();
             CustomersListBox = new ListBox();
             SelectedCustomerGroupBox = new GroupBox();
+            IsPriorityCheckBox = new CheckBox();
             addressControl1 = new AddressControl();
             NameCustomerTextBox = new TextBox();
             label3 = new Label();
@@ -58,9 +59,9 @@
             // CustomersRemoveBtn
             // 
             CustomersRemoveBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            CustomersRemoveBtn.Location = new Point(295, 656);
+            CustomersRemoveBtn.Location = new Point(289, 645);
             CustomersRemoveBtn.Name = "CustomersRemoveBtn";
-            CustomersRemoveBtn.Size = new Size(155, 145);
+            CustomersRemoveBtn.Size = new Size(155, 140);
             CustomersRemoveBtn.TabIndex = 2;
             CustomersRemoveBtn.Text = "Remove";
             CustomersRemoveBtn.UseVisualStyleBackColor = true;
@@ -69,9 +70,9 @@
             // CustomersAddBtn
             // 
             CustomersAddBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            CustomersAddBtn.Location = new Point(6, 656);
+            CustomersAddBtn.Location = new Point(6, 645);
             CustomersAddBtn.Name = "CustomersAddBtn";
-            CustomersAddBtn.Size = new Size(155, 145);
+            CustomersAddBtn.Size = new Size(155, 140);
             CustomersAddBtn.TabIndex = 1;
             CustomersAddBtn.Text = "Add";
             CustomersAddBtn.UseVisualStyleBackColor = true;
@@ -90,6 +91,7 @@
             // SelectedCustomerGroupBox
             // 
             SelectedCustomerGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SelectedCustomerGroupBox.Controls.Add(IsPriorityCheckBox);
             SelectedCustomerGroupBox.Controls.Add(addressControl1);
             SelectedCustomerGroupBox.Controls.Add(NameCustomerTextBox);
             SelectedCustomerGroupBox.Controls.Add(label3);
@@ -102,6 +104,17 @@
             SelectedCustomerGroupBox.TabStop = false;
             SelectedCustomerGroupBox.Text = "Selected Item";
             // 
+            // IsPriorityCheckBox
+            // 
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(17, 119);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(92, 24);
+            IsPriorityCheckBox.TabIndex = 8;
+            IsPriorityCheckBox.Text = "Is Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            IsPriorityCheckBox.CheckedChanged += IsPriorityCheckBox_CheckedChanged;
+            // 
             // addressControl1
             // 
             addressControl1.Location = new Point(0, 157);
@@ -112,9 +125,9 @@
             // NameCustomerTextBox
             // 
             NameCustomerTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            NameCustomerTextBox.Location = new Point(17, 109);
+            NameCustomerTextBox.Location = new Point(111, 86);
             NameCustomerTextBox.Name = "NameCustomerTextBox";
-            NameCustomerTextBox.Size = new Size(738, 27);
+            NameCustomerTextBox.Size = new Size(531, 27);
             NameCustomerTextBox.TabIndex = 5;
             NameCustomerTextBox.TextChanged += NameCustomerTextBox_TextChanged;
             NameCustomerTextBox.Leave += NameCustomerTextBox_Leave;
@@ -131,7 +144,7 @@
             // IDCustomerTextBox
             // 
             IDCustomerTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            IDCustomerTextBox.Location = new Point(77, 46);
+            IDCustomerTextBox.Location = new Point(111, 46);
             IDCustomerTextBox.Name = "IDCustomerTextBox";
             IDCustomerTextBox.ReadOnly = true;
             IDCustomerTextBox.Size = new Size(280, 27);
@@ -174,5 +187,6 @@
         private TextBox IDCustomerTextBox;
         private Label label1;
         private AddressControl addressControl1;
+        private CheckBox IsPriorityCheckBox;
     }
 }

@@ -59,7 +59,7 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(982, 773);
+            tabControl1.Size = new Size(1240, 773);
             tabControl1.TabIndex = 0;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
@@ -69,7 +69,7 @@
             ItemsTabPage.Location = new Point(4, 29);
             ItemsTabPage.Name = "ItemsTabPage";
             ItemsTabPage.Padding = new Padding(3);
-            ItemsTabPage.Size = new Size(974, 740);
+            ItemsTabPage.Size = new Size(1232, 740);
             ItemsTabPage.TabIndex = 1;
             ItemsTabPage.Text = "Items";
             ItemsTabPage.UseVisualStyleBackColor = true;
@@ -78,7 +78,7 @@
             // 
             itemsTab1.Location = new Point(0, 0);
             itemsTab1.Name = "itemsTab1";
-            itemsTab1.Size = new Size(864, 744);
+            itemsTab1.Size = new Size(861, 744);
             itemsTab1.TabIndex = 0;
             // 
             // CustomersTabPage
@@ -87,7 +87,7 @@
             CustomersTabPage.Location = new Point(4, 29);
             CustomersTabPage.Name = "CustomersTabPage";
             CustomersTabPage.Padding = new Padding(3);
-            CustomersTabPage.Size = new Size(974, 740);
+            CustomersTabPage.Size = new Size(1232, 740);
             CustomersTabPage.TabIndex = 2;
             CustomersTabPage.Text = "Customers";
             CustomersTabPage.UseVisualStyleBackColor = true;
@@ -97,7 +97,7 @@
             customerTab1.Dock = DockStyle.Fill;
             customerTab1.Location = new Point(3, 3);
             customerTab1.Name = "customerTab1";
-            customerTab1.Size = new Size(968, 734);
+            customerTab1.Size = new Size(1226, 734);
             customerTab1.TabIndex = 0;
             // 
             // CartTabPage
@@ -105,7 +105,7 @@
             CartTabPage.Controls.Add(cartsTab1);
             CartTabPage.Location = new Point(4, 29);
             CartTabPage.Name = "CartTabPage";
-            CartTabPage.Size = new Size(974, 740);
+            CartTabPage.Size = new Size(1232, 740);
             CartTabPage.TabIndex = 3;
             CartTabPage.Text = "Cart";
             CartTabPage.UseVisualStyleBackColor = true;
@@ -124,7 +124,7 @@
             OrdersTabPage.Controls.Add(ordersTab1);
             OrdersTabPage.Location = new Point(4, 29);
             OrdersTabPage.Name = "OrdersTabPage";
-            OrdersTabPage.Size = new Size(974, 740);
+            OrdersTabPage.Size = new Size(1232, 740);
             OrdersTabPage.TabIndex = 4;
             OrdersTabPage.Text = "Orders";
             OrdersTabPage.UseVisualStyleBackColor = true;
@@ -134,7 +134,7 @@
             ordersTab1.Customers = null;
             ordersTab1.Location = new Point(0, 0);
             ordersTab1.Name = "ordersTab1";
-            ordersTab1.Size = new Size(978, 744);
+            ordersTab1.Size = new Size(1235, 744);
             ordersTab1.TabIndex = 0;
             // 
             // priorityOrdersTabPage
@@ -143,7 +143,7 @@
             priorityOrdersTabPage.Location = new Point(4, 29);
             priorityOrdersTabPage.Name = "priorityOrdersTabPage";
             priorityOrdersTabPage.Padding = new Padding(3);
-            priorityOrdersTabPage.Size = new Size(974, 740);
+            priorityOrdersTabPage.Size = new Size(1232, 740);
             priorityOrdersTabPage.TabIndex = 5;
             priorityOrdersTabPage.Text = "Priority Orders";
             priorityOrdersTabPage.UseVisualStyleBackColor = true;
@@ -160,9 +160,9 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(982, 773);
+            ClientSize = new Size(1240, 773);
             Controls.Add(tabControl1);
-            MaximumSize = new Size(1000, 840);
+            MaximumSize = new Size(2000, 840);
             MinimumSize = new Size(800, 800);
             Name = "MainForm";
             Text = "Object Oriented Practics";

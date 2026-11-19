@@ -29,7 +29,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
         public List<Customer> Customers
         {
-            get {  return _customers; }
+            get { return _customers; }
             set
             {
                 if (value == null)
@@ -37,7 +37,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 else
                     _customers = value;
 
-                    CustomersListBox.Items.Clear();
+                CustomersListBox.Items.Clear();
                 foreach (Customer customer in _customers)
                     CustomersListBox.Items.Add(customer);
             }
@@ -79,6 +79,8 @@ namespace ObjectOrientedPractics.View.Tabs
             IDCustomerTextBox.Text = customer.Id.ToString();
             NameCustomerTextBox.Text = customer.Fullname;
             addressControl1.Address = customer.Address;
+
+            IsPriorityCheckBox.Checked = customer.IsPriority;
         }
 
         /// <summary>
@@ -155,6 +157,14 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 NameCustomerTextBox.BackColor = Color.White;
             }
+        }
+
+        private void IsPriorityCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (CustomersListBox.SelectedItem is not Customer customer)
+                return;
+
+            customer.IsPriority = IsPriorityCheckBox.Checked;
         }
     }
 }
