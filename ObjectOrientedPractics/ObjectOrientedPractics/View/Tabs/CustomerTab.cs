@@ -26,6 +26,8 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private List<Customer> _customers = new();
 
+        private Customer _currentCustomer;
+
 
         public List<Customer> Customers
         {
@@ -75,6 +77,8 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             if (CustomersListBox.SelectedItem is not Customer customer)
                 return;
+
+            _currentCustomer = customer;
 
             IDCustomerTextBox.Text = customer.Id.ToString();
             NameCustomerTextBox.Text = customer.Fullname;

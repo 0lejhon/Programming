@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Model.Orders;
 
 namespace ObjectOrientedPractics.Model
 {
@@ -22,6 +24,8 @@ namespace ObjectOrientedPractics.Model
         private List<Order> _orders;
 
         private bool _isPriority;
+
+        private List<IDiscount> _discounts;
 
         /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
@@ -74,6 +78,12 @@ namespace ObjectOrientedPractics.Model
             set { _isPriority = value; }
         }
 
+        public List<IDiscount> Discounts
+        {
+            get { return _discounts; }
+            set { _discounts = value; }
+        }
+
         /// <summary>
         /// Возвращает строковое представление покупателя.
         /// </summary>
@@ -96,6 +106,9 @@ namespace ObjectOrientedPractics.Model
 
             _cart = new Cart();
             _orders = new List<Order>();
+
+            _discounts = new List<IDiscount>();
+            _discounts.Add(new PointsDiscount());
         }
     }
 } 

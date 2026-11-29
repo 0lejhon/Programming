@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Orders
 {
     /// <summary>
     /// Заказ покупателя.
@@ -17,6 +17,8 @@ namespace ObjectOrientedPractics.Model
         private Address _address;
         private List<Item> _items;
         private OrderStatus _status;
+
+        private double _discountAmount;
 
         /// <summary>
         /// Возвращает уникальный идентификатор заказа.
@@ -74,6 +76,17 @@ namespace ObjectOrientedPractics.Model
             }
         }
 
+        public double DiscountAmount
+        {
+            get { return _discountAmount; }
+            set { _discountAmount = value; }
+        }
+
+        public double Total
+        {
+            get { return Amount - DiscountAmount; }
+        }
+
         public Order()
         {
             _id = IdGenerator.GetNextId();
@@ -81,6 +94,7 @@ namespace ObjectOrientedPractics.Model
             _address = new Address();
             _items = new List<Item>();
             _status = OrderStatus.New;
+            _discountAmount = 0.0;
         }
 
         /// <summary>
@@ -97,6 +111,7 @@ namespace ObjectOrientedPractics.Model
             _address = address;
             _items = items;
             _status = status;
+            _discountAmount = 0.0;
         }
     }
 }

@@ -39,8 +39,11 @@
             label3 = new Label();
             IDCustomerTextBox = new TextBox();
             label1 = new Label();
+            groupBox1 = new GroupBox();
+            label4 = new Label();
             CustomersGroupBox.SuspendLayout();
             SelectedCustomerGroupBox.SuspendLayout();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // CustomersGroupBox
@@ -91,6 +94,7 @@
             // SelectedCustomerGroupBox
             // 
             SelectedCustomerGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SelectedCustomerGroupBox.Controls.Add(groupBox1);
             SelectedCustomerGroupBox.Controls.Add(IsPriorityCheckBox);
             SelectedCustomerGroupBox.Controls.Add(addressControl1);
             SelectedCustomerGroupBox.Controls.Add(NameCustomerTextBox);
@@ -159,6 +163,25 @@
             label1.TabIndex = 0;
             label1.Text = "ID:";
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(label4);
+            groupBox1.Location = new Point(0, 502);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(755, 205);
+            groupBox1.TabIndex = 9;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Discount";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(31, 34);
+            label4.Name = "label4";
+            label4.Size = new Size(50, 20);
+            label4.TabIndex = 0;
+            label4.Text = "label4";
+            // 
             // CustomerTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -170,6 +193,8 @@
             CustomersGroupBox.ResumeLayout(false);
             SelectedCustomerGroupBox.ResumeLayout(false);
             SelectedCustomerGroupBox.PerformLayout();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -188,5 +213,7 @@
         private Label label1;
         private AddressControl addressControl1;
         private CheckBox IsPriorityCheckBox;
+        private GroupBox groupBox1;
+        private Label label4;
     }
 }
