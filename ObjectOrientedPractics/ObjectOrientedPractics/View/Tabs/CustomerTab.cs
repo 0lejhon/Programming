@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design.Serialization;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -8,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -85,6 +88,8 @@ namespace ObjectOrientedPractics.View.Tabs
             addressControl1.Address = customer.Address;
 
             IsPriorityCheckBox.Checked = customer.IsPriority;
+
+            UpdateDiscountsListBox();
         }
 
         /// <summary>
@@ -169,6 +174,122 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
 
             customer.IsPriority = IsPriorityCheckBox.Checked;
+        }
+
+        private void UpdateDiscountsListBox()
+        {
+            DiscountsListBox.Items.Clear();
+
+            if (_currentCustomer == null || _currentCustomer.Discounts == null) return;
+
+            foreach (IDiscount discount in _currentCustomer.Discounts)
+            {
+                DiscountsListBox.Items.Add(discount.Info);
+            }
+        }
+
+        private void AddDiscountsBtn_Click(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null)
+            {
+                MessageBox.Show("Сначала выберите покупателя.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Form categoryForm = new Form();
+            categoryForm.Text = "Выбор категории скидки";
+            categoryForm.Size = new Size(300, 150);
+            categoryForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+            categoryForm.StartPosition = FormStartPosition.CenterParent;
+            categoryForm.MaximizeBox = false;
+            categoryForm.MinimizeBox = false;
+
+            Label label = new Label();
+            label.Text = "Категория:";
+            label.Location = new Point(20, 20);
+            label.AutoSize = true;
+
+            ComboBox categoryComboBox = new ComboBox();
+            categoryComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            categoryComboBox.Location = new Point(100, 17);
+            categoryComboBox.Width = 150;
+
+            Array categories = Enum.GetValues(typeof(Category));
+            foreach (object category in categories)
+            {
+                categoryComboBox.Items.Add(category);
+            }
+
+            categoryComboBox.SelectedIndex = 0;
+
+            Button okButton = new Button();
+            okButton.Text = "OK";
+            okButton.DialogResult = DialogResult.OK;
+            okButton.Location = new Point(100, 60);
+            okButton.Size = new Size(75, 30);
+
+            Button cancelButton = new Button();
+            cancelButton.Text = "Cancel";
+            cancelButton.DialogResult = DialogResult.Cancel;
+            cancelButton.Location = new Point(185, 60);
+            cancelButton.Size = new Size(75, 30);
+
+            categoryForm.Controls.Add(label);
+            categoryForm.Controls.Add(categoryComboBox);
+            categoryForm.Controls.Add(okButton);
+            categoryForm.Controls.Add(cancelButton);
+            categoryForm.AcceptButton = okButton;
+            categoryForm.CancelButton = cancelButton;
+
+            if (categoryForm.ShowDialog(this) == DialogResult.OK)
+            {
+                Category selectedCategoty = (Category)categoryComboBox.SelectedItem;
+
+                bool exists = false;
+                foreach (IDiscount discount in _currentCustomer.Discounts)
+                {
+                    if (discount is PercentDiscount pd && pd.Category == selectedCategoty)
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (exists)
+                {
+                    MessageBox.Show("Скидка на категорию \"" + selectedCategoty + "\" уже существует.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                PercentDiscount newDiscount = new PercentDiscount(selectedCategoty);
+                _currentCustomer.Discounts.Add(newDiscount);
+                UpdateDiscountsListBox();
+            }
+        }
+
+        private void RemoveDiscountsBtn_Click(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null)
+            {
+                MessageBox.Show("Сначала выберите покупателя.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (DiscountsListBox.SelectedIndex < 0)
+            {
+                MessageBox.Show("Выберите скидку для удаления.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (DiscountsListBox.SelectedIndex == 0)
+            {
+                MessageBox.Show("Накопительную скидку удалить нельзя.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            IDiscount discountToRemove = _currentCustomer.Discounts[DiscountsListBox.SelectedIndex];
+            _currentCustomer.Discounts.Remove(discountToRemove);
+            UpdateDiscountsListBox();
         }
     }
 }

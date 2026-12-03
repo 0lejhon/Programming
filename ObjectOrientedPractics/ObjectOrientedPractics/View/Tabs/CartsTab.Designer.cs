@@ -40,6 +40,13 @@
             CreateOrderBtn = new Button();
             RemoveItemBtn = new Button();
             ClearBtn = new Button();
+            groupBox1 = new GroupBox();
+            DiscountAmountLabel = new Label();
+            label5 = new Label();
+            DiscountsCheckedListBox = new CheckedListBox();
+            label6 = new Label();
+            TotalLabel = new Label();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -153,10 +160,73 @@
             ClearBtn.UseVisualStyleBackColor = true;
             ClearBtn.Click += ClearBtn_Click;
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(DiscountAmountLabel);
+            groupBox1.Controls.Add(label5);
+            groupBox1.Controls.Add(DiscountsCheckedListBox);
+            groupBox1.Location = new Point(383, 510);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(463, 173);
+            groupBox1.TabIndex = 12;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Discounts:";
+            // 
+            // DiscountAmountLabel
+            // 
+            DiscountAmountLabel.AutoSize = true;
+            DiscountAmountLabel.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
+            DiscountAmountLabel.Location = new Point(398, 55);
+            DiscountAmountLabel.Name = "DiscountAmountLabel";
+            DiscountAmountLabel.Size = new Size(54, 32);
+            DiscountAmountLabel.TabIndex = 2;
+            DiscountAmountLabel.Text = "499";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(328, 26);
+            label5.Name = "label5";
+            label5.Size = new Size(127, 20);
+            label5.TabIndex = 1;
+            label5.Text = "Discount Amount:";
+            // 
+            // DiscountsCheckedListBox
+            // 
+            DiscountsCheckedListBox.CheckOnClick = true;
+            DiscountsCheckedListBox.FormattingEnabled = true;
+            DiscountsCheckedListBox.Location = new Point(6, 26);
+            DiscountsCheckedListBox.Name = "DiscountsCheckedListBox";
+            DiscountsCheckedListBox.Size = new Size(242, 136);
+            DiscountsCheckedListBox.TabIndex = 0;
+            DiscountsCheckedListBox.ItemCheck += DiscountsCheckedListBox_ItemCheck;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(785, 686);
+            label6.Name = "label6";
+            label6.Size = new Size(53, 20);
+            label6.TabIndex = 13;
+            label6.Text = "TOTAL:";
+            // 
+            // TotalLabel
+            // 
+            TotalLabel.AutoSize = true;
+            TotalLabel.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalLabel.Location = new Point(725, 703);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(121, 38);
+            TotalLabel.TabIndex = 14;
+            TotalLabel.Text = "4500,90";
+            // 
             // CartsTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(TotalLabel);
+            Controls.Add(label6);
+            Controls.Add(groupBox1);
             Controls.Add(ClearBtn);
             Controls.Add(RemoveItemBtn);
             Controls.Add(CreateOrderBtn);
@@ -171,6 +241,8 @@
             Controls.Add(label1);
             Name = "CartsTab";
             Size = new Size(860, 741);
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -189,5 +261,11 @@
         private Button CreateOrderBtn;
         private Button RemoveItemBtn;
         private Button ClearBtn;
+        private GroupBox groupBox1;
+        private CheckedListBox DiscountsCheckedListBox;
+        private Label label5;
+        private Label DiscountAmountLabel;
+        private Label label6;
+        private Label TotalLabel;
     }
 }

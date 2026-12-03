@@ -39,12 +39,14 @@
             label2 = new Label();
             addressControl1 = new AddressControl();
             groupBox2 = new GroupBox();
-            OrderAmountLabel = new Label();
+            OrderTotalLabel = new Label();
             label5 = new Label();
             OrdersItemsListBox = new ListBox();
             DeliveryPanel = new Panel();
             DeliveryTimeComboBox = new ComboBox();
             label6 = new Label();
+            label7 = new Label();
+            OrderDiscountAmountLabel = new Label();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -146,7 +148,9 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(OrderAmountLabel);
+            groupBox2.Controls.Add(OrderDiscountAmountLabel);
+            groupBox2.Controls.Add(label7);
+            groupBox2.Controls.Add(OrderTotalLabel);
             groupBox2.Controls.Add(label5);
             groupBox2.Controls.Add(OrdersItemsListBox);
             groupBox2.Location = new Point(504, 509);
@@ -156,31 +160,31 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Order Items";
             // 
-            // OrderAmountLabel
+            // OrderTotalLabel
             // 
-            OrderAmountLabel.AutoSize = true;
-            OrderAmountLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            OrderAmountLabel.Location = new Point(639, 186);
-            OrderAmountLabel.Name = "OrderAmountLabel";
-            OrderAmountLabel.Size = new Size(46, 31);
-            OrderAmountLabel.TabIndex = 2;
-            OrderAmountLabel.Text = "0.0";
+            OrderTotalLabel.AutoSize = true;
+            OrderTotalLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            OrderTotalLabel.Location = new Point(639, 164);
+            OrderTotalLabel.Name = "OrderTotalLabel";
+            OrderTotalLabel.Size = new Size(56, 37);
+            OrderTotalLabel.TabIndex = 2;
+            OrderTotalLabel.Text = "0.0";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(659, 157);
+            label5.Location = new Point(650, 130);
             label5.Name = "label5";
-            label5.Size = new Size(65, 20);
+            label5.Size = new Size(45, 20);
             label5.TabIndex = 1;
-            label5.Text = "Amount:";
+            label5.Text = "Total:";
             // 
             // OrdersItemsListBox
             // 
             OrdersItemsListBox.FormattingEnabled = true;
             OrdersItemsListBox.Location = new Point(6, 26);
             OrdersItemsListBox.Name = "OrdersItemsListBox";
-            OrdersItemsListBox.Size = new Size(718, 124);
+            OrdersItemsListBox.Size = new Size(718, 84);
             OrdersItemsListBox.TabIndex = 0;
             // 
             // DeliveryPanel
@@ -211,6 +215,25 @@
             label6.Size = new Size(103, 20);
             label6.TabIndex = 2;
             label6.Text = "Delivery Time:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(17, 130);
+            label7.Name = "label7";
+            label7.Size = new Size(127, 20);
+            label7.TabIndex = 3;
+            label7.Text = "Discount Amount:";
+            // 
+            // OrderDiscountAmountLabel
+            // 
+            OrderDiscountAmountLabel.AutoSize = true;
+            OrderDiscountAmountLabel.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            OrderDiscountAmountLabel.Location = new Point(19, 170);
+            OrderDiscountAmountLabel.Name = "OrderDiscountAmountLabel";
+            OrderDiscountAmountLabel.Size = new Size(53, 31);
+            OrderDiscountAmountLabel.TabIndex = 4;
+            OrderDiscountAmountLabel.Text = "499";
             // 
             // OrdersTab
             // 
@@ -250,9 +273,11 @@
         private GroupBox groupBox2;
         private ListBox OrdersItemsListBox;
         private Label label5;
-        private Label OrderAmountLabel;
+        private Label OrderTotalLabel;
         private Panel DeliveryPanel;
         private ComboBox DeliveryTimeComboBox;
         private Label label6;
+        private Label label7;
+        private Label OrderDiscountAmountLabel;
     }
 }

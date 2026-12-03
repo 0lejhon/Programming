@@ -70,13 +70,19 @@ namespace ObjectOrientedPractics.View.Tabs
             if (_currentCustomer == null || _currentCustomer.Cart == null)
             {
                 AmountLabel.Text = "0.0";
+                DiscountAmountLabel.Text = "0.0";
+                TotalLabel.Text = "0.0";
+                DiscountsCheckedListBox.Items.Clear();
                 return;
             }
 
             foreach (Item item in _currentCustomer.Cart.Items)
                 CartListBox.Items.Add(item);
 
-            AmountLabel.Text = _currentCustomer.Cart.Amount.ToString();
+            AmountLabel.Text = _currentCustomer.Cart.Amount.ToString("F2");
+
+            UpdateDiscountsCheckedListBox();
+            UpdateDiscountAndTotal();
         }
 
         private void CartCustomerComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -170,11 +176,32 @@ namespace ObjectOrientedPractics.View.Tabs
                 order = new Order(id, _currentCustomer.Address, orderItem, OrderStatus.New);
             }
 
+            double totalDiscount = 0.0;
+            List<Item> cartItems = _currentCustomer.Cart.Items;
+
+            for (int i = 0; i < DiscountsCheckedListBox.Items.Count; i++)
+            {
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    IDiscount discount = _currentCustomer.Discounts[i];
+                    totalDiscount = totalDiscount + discount.Apply(cartItems);
+                }
+            }
+
+            order.DiscountAmount = totalDiscount;
+
+            foreach (IDiscount discount in _currentCustomer.Discounts)
+            {
+                discount.Update(cartItems);
+            }
+
             _currentCustomer.Orders.Add(order);
 
             _currentCustomer.Cart.Items.Clear();
 
             UpdateCartListBox();
+
+            MessageBox.Show("Заказ №" + order.Id + "\nСкидка: " + totalDiscount.ToString("F2") + " руб.\nИтого: " + order.Total.ToString("F2") + " руб.", "Заказ оформлен", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private int GenerateOrderId()
@@ -187,12 +214,59 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 foreach (Order order in customer.Orders)
                 {
-                    if (order.Id >  maxId)
+                    if (order.Id > maxId)
                         maxId = order.Id;
                 }
             }
 
             return maxId + 1;
+        }
+
+        private void UpdateDiscountsCheckedListBox()
+        {
+            DiscountsCheckedListBox.Items.Clear();
+
+            if (_currentCustomer == null || _currentCustomer.Discounts == null)
+                return;
+
+            foreach (IDiscount discount in _currentCustomer.Discounts)
+                DiscountsCheckedListBox.Items.Add(discount.Info, true);
+        }
+
+        private void UpdateDiscountAndTotal()
+        {
+            if (_currentCustomer == null || _currentCustomer.Cart == null || _currentCustomer.Discounts == null)
+            {
+                DiscountAmountLabel.Text = "0.0";
+                TotalLabel.Text = AmountLabel.Text;
+                return;
+            }
+
+            double totalDiscount = 0.0;
+            List<Item> cartItems = _currentCustomer.Cart.Items;
+
+            for (int i = 0; i < DiscountsCheckedListBox.Items.Count; i++)
+            {
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    IDiscount discount = _currentCustomer.Discounts[i];
+                    totalDiscount = totalDiscount + discount.Calculate(cartItems);
+                }
+            }
+
+            DiscountAmountLabel.Text = totalDiscount.ToString("F2");
+
+            double amount = _currentCustomer.Cart.Amount;
+            double total = amount - totalDiscount;
+            if (total < 0)
+                total = 0;
+
+            TotalLabel.Text = total.ToString("F2");
+        }
+
+        private void DiscountsCheckedListBox_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            BeginInvoke(new Action(UpdateDiscountAndTotal));
         }
     }
 }

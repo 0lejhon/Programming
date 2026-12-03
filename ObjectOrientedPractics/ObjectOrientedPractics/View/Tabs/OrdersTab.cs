@@ -53,6 +53,8 @@ namespace ObjectOrientedPractics.View.Tabs
             OrdersDataGridView.Columns.Add("Customer", "ФОИ покупателя");
             OrdersDataGridView.Columns.Add("Address", "Адрес доставки");
             OrdersDataGridView.Columns.Add("Amount", "Стоимость");
+            OrdersDataGridView.Columns.Add("DiscountAmount", "Скидка");
+            OrdersDataGridView.Columns.Add("Total", "Итого");
             OrdersDataGridView.Columns.Add("Status", "Статус заказа");
         }
 
@@ -96,6 +98,8 @@ namespace ObjectOrientedPractics.View.Tabs
                     GetCustomerByOrder(order).Fullname,
                     order.Address,
                     order.Amount,
+                    order.DiscountAmount.ToString("F2"),
+                    order.Total.ToString("F2"),
                     order.Status);
             }
         }
@@ -124,7 +128,9 @@ namespace ObjectOrientedPractics.View.Tabs
 
             OrdersIdTextBox.Text = _currentOrder.Id.ToString();
             OrdersDateTextBox.Text = _currentOrder.CreationDate.ToString();
-            OrderAmountLabel.Text = _currentOrder.Amount.ToString();
+            OrderTotalLabel.Text = _currentOrder.Amount.ToString();
+            OrderDiscountAmountLabel.Text = _currentOrder.DiscountAmount.ToString("F2");
+            OrderTotalLabel.Text = _currentOrder.Total.ToString("F2");
 
             addressControl1.Address = _currentOrder.Address;
 

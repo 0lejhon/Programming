@@ -33,14 +33,17 @@
             CustomersAddBtn = new Button();
             CustomersListBox = new ListBox();
             SelectedCustomerGroupBox = new GroupBox();
+            button1 = new Button();
+            groupBox1 = new GroupBox();
+            RemoveDiscountsBtn = new Button();
+            AddDiscountsBtn = new Button();
+            DiscountsListBox = new ListBox();
             IsPriorityCheckBox = new CheckBox();
             addressControl1 = new AddressControl();
             NameCustomerTextBox = new TextBox();
             label3 = new Label();
             IDCustomerTextBox = new TextBox();
             label1 = new Label();
-            groupBox1 = new GroupBox();
-            label4 = new Label();
             CustomersGroupBox.SuspendLayout();
             SelectedCustomerGroupBox.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -94,6 +97,7 @@
             // SelectedCustomerGroupBox
             // 
             SelectedCustomerGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SelectedCustomerGroupBox.Controls.Add(button1);
             SelectedCustomerGroupBox.Controls.Add(groupBox1);
             SelectedCustomerGroupBox.Controls.Add(IsPriorityCheckBox);
             SelectedCustomerGroupBox.Controls.Add(addressControl1);
@@ -107,6 +111,55 @@
             SelectedCustomerGroupBox.TabIndex = 3;
             SelectedCustomerGroupBox.TabStop = false;
             SelectedCustomerGroupBox.Text = "Selected Item";
+            // 
+            // button1
+            // 
+            button1.Location = new Point(391, 764);
+            button1.Name = "button1";
+            button1.Size = new Size(8, 8);
+            button1.TabIndex = 10;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(RemoveDiscountsBtn);
+            groupBox1.Controls.Add(AddDiscountsBtn);
+            groupBox1.Controls.Add(DiscountsListBox);
+            groupBox1.Location = new Point(0, 502);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(755, 205);
+            groupBox1.TabIndex = 9;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Discounts";
+            // 
+            // RemoveDiscountsBtn
+            // 
+            RemoveDiscountsBtn.Location = new Point(539, 108);
+            RemoveDiscountsBtn.Name = "RemoveDiscountsBtn";
+            RemoveDiscountsBtn.Size = new Size(134, 65);
+            RemoveDiscountsBtn.TabIndex = 11;
+            RemoveDiscountsBtn.Text = "Remove";
+            RemoveDiscountsBtn.UseVisualStyleBackColor = true;
+            RemoveDiscountsBtn.Click += RemoveDiscountsBtn_Click;
+            // 
+            // AddDiscountsBtn
+            // 
+            AddDiscountsBtn.Location = new Point(539, 26);
+            AddDiscountsBtn.Name = "AddDiscountsBtn";
+            AddDiscountsBtn.Size = new Size(134, 65);
+            AddDiscountsBtn.TabIndex = 10;
+            AddDiscountsBtn.Text = "Add";
+            AddDiscountsBtn.UseVisualStyleBackColor = true;
+            AddDiscountsBtn.Click += AddDiscountsBtn_Click;
+            // 
+            // DiscountsListBox
+            // 
+            DiscountsListBox.FormattingEnabled = true;
+            DiscountsListBox.Location = new Point(17, 26);
+            DiscountsListBox.Name = "DiscountsListBox";
+            DiscountsListBox.Size = new Size(507, 164);
+            DiscountsListBox.TabIndex = 0;
             // 
             // IsPriorityCheckBox
             // 
@@ -163,25 +216,6 @@
             label1.TabIndex = 0;
             label1.Text = "ID:";
             // 
-            // groupBox1
-            // 
-            groupBox1.Controls.Add(label4);
-            groupBox1.Location = new Point(0, 502);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(755, 205);
-            groupBox1.TabIndex = 9;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Discount";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(31, 34);
-            label4.Name = "label4";
-            label4.Size = new Size(50, 20);
-            label4.TabIndex = 0;
-            label4.Text = "label4";
-            // 
             // CustomerTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -194,7 +228,6 @@
             SelectedCustomerGroupBox.ResumeLayout(false);
             SelectedCustomerGroupBox.PerformLayout();
             groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -214,6 +247,9 @@
         private AddressControl addressControl1;
         private CheckBox IsPriorityCheckBox;
         private GroupBox groupBox1;
-        private Label label4;
+        private ListBox DiscountsListBox;
+        private Button RemoveDiscountsBtn;
+        private Button AddDiscountsBtn;
+        private Button button1;
     }
 }
