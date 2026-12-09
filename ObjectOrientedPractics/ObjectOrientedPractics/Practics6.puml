@@ -1,0 +1,323 @@
+@startuml Practics6
+
+' ============================================================
+' Настройки стиля
+' ============================================================
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam fontsize 11
+skinparam classFontStyle bold
+
+' Цвета для интерфейсов
+skinparam interface {
+    BackgroundColor<<standard>> #E8F5E9
+    BorderColor<<standard>> #2E7D32
+    ArrowColor<<standard>> #2E7D32
+}
+
+' Цвета для классов модели
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    ArrowColor #1565C0
+}
+
+' ============================================================
+' Стандартные интерфейсы .NET (показываем явно по заданию)
+' ============================================================
+interface "ICloneable" as ICloneable <<standard>> {
+    + Clone() : object
+}
+
+interface "IEquatable<T>" as IEquatable <<standard>> {
+    + Equals(other: T) : bool
+}
+
+interface "IComparable<T>" as IComparable <<standard>> {
+    + CompareTo(other: T) : int
+}
+
+' Свой интерфейс
+interface IDiscount {
+    + Info : string
+    + Calculate(items: List<Item>) : double
+    + Apply(items: List<Item>) : double
+    + Update(items: List<Item>) : void
+}
+
+' ============================================================
+' Enum'ы
+' ============================================================
+enum Category {
+    Food
+    Electronics
+    Clothing
+    Other
+}
+
+enum OrderStatus {
+    New
+    Processing
+    Shipped
+    Delivered
+    Cancelled
+}
+
+enum DeliveryTime {
+    Morning
+    Afternoon
+    Evening
+}
+
+' ============================================================
+' Классы Model
+' ============================================================
+
+class IdGenerator {
+    {static} + GetNextId() : int
+}
+
+class ValueValidator {
+    {static} + AssertStringOnLength(value: string, maxLength: int, paramName: string) : void
+}
+
+class Item {
+    - _id : int
+    - _name : string
+    - _info : string
+    - _cost : double
+    - _category : Category
+    --
+    + Id : int {read-only}
+    + Name : string
+    + Info : string
+    + Cost : double
+    + Category : Category
+    --
+    + Item(name: string, info: string, cost: double, category: Category)
+    + ToString() : string
+    + Clone() : object
+    + Equals(other: Item) : bool
+    + Equals(obj: object) : bool
+    + GetHashCode() : int
+    + CompareTo(other: Item) : int
+}
+
+class Address {
+    - _index : int
+    - _country : string
+    - _city : string
+    - _street : string
+    - _building : string
+    - _apartment : string
+    --
+    + Index : int
+    + Country : string
+    + City : string
+    + Street : string
+    + Building : string
+    + Apartment : string
+    --
+    + Address()
+    + Address(index: int, country: string, city: string, street: string, building: string, apartment: string)
+    + ToString() : string
+    + Clone() : object
+    + Equals(other: Address) : bool
+    + Equals(obj: object) : bool
+    + GetHashCode() : int
+}
+
+class Cart {
+    - _items : List<Item>
+    --
+    + Items : List<Item>
+    + Amount : double {read-only}
+    --
+    + Cart()
+    + Clone() : object
+}
+
+class Customer {
+    - _id : int
+    - _name : string
+    - _address : Address
+    - _cart : Cart
+    --
+    + Id : int {read-only}
+    + Name : string
+    + Address : Address
+    + Cart : Cart
+    --
+    + Customer(name: string, address: Address, cart: Cart)
+}
+
+' ============================================================
+' Классы Orders
+' ============================================================
+namespace Orders {
+    class Order {
+        - _id : int
+        - _creationDate : DateTime
+        - _address : Address
+        - _items : List<Item>
+        - _status : OrderStatus
+        - _discountAmount : double
+        --
+        + Id : int {read-only}
+        + CreationDate : DateTime {read-only}
+        + Address : Address
+        + Items : List<Item>
+        + Status : OrderStatus
+        + Amount : double {read-only}
+        + DiscountAmount : double
+        + Total : double {read-only}
+        --
+        + Order()
+        + Order(id: int, address: Address, items: List<Item>, status: OrderStatus)
+        + Equals(other: Order) : bool
+        + Equals(obj: object) : bool
+        + GetHashCode() : int
+    }
+
+    class PriorityOrder {
+        - _priorityOptions : DeliveryTime
+        --
+        + PriorityOptions : DeliveryTime
+        --
+        + PriorityOrder()
+        + PriorityOrder(id: int, address: Address, items: List<Item>, status: OrderStatus, priorityOptions: DeliveryTime)
+    }
+}
+
+' ============================================================
+' Классы Discounts
+' ============================================================
+namespace Discounts {
+    class PointsDiscount {
+        - _points : int
+        --
+        + Points : int
+        + Info : string {read-only}
+        --
+        + PointsDiscount()
+        + Calculate(items: List<Item>) : double
+        + Apply(items: List<Item>) : double
+        + Update(items: List<Item>) : void
+        + CompareTo(other: PointsDiscount) : int
+    }
+
+    class PercentDiscount {
+        - _percent : int
+        - _category : Category
+        - _totalSpent : double
+        --
+        + Percent : int
+        + Category : Category {read-only}
+        + TotalSpent : double {read-only}
+        + Info : string {read-only}
+        --
+        + PercentDiscount(category: Category)
+        + Calculate(items: List<Item>) : double
+        + Apply(items: List<Item>) : double
+        + Update(items: List<Item>) : void
+        + CompareTo(other: PercentDiscount) : int
+    }
+}
+
+class Store {
+    - _items : List<Item>
+    - _customers : List<Customer>
+    --
+    + Items : List<Item>
+    + Customers : List<Customer>
+    --
+    + Store()
+    + AddItem(item: Item) : void
+    + RemoveItem(item: Item) : void
+    + AddCustomer(customer: Customer) : void
+    + RemoveCustomer(customer: Customer) : void
+}
+
+' ============================================================
+' Реализация интерфейсов (стрелочки с точкой)
+' ============================================================
+
+' ICloneable
+Item ..|> ICloneable
+Address ..|> ICloneable
+Cart ..|> ICloneable
+
+' IEquatable
+Item ..|> IEquatable
+Address ..|> IEquatable
+Order ..|> IEquatable
+
+' IComparable
+Item ..|> IComparable
+PointsDiscount ..|> IComparable
+PercentDiscount ..|> IComparable
+
+' IDiscount
+PointsDiscount ..|> IDiscount
+PercentDiscount ..|> IDiscount
+
+' ============================================================
+' Ассоциации / Агрегации / Композиции
+' ============================================================
+
+' Item -> Category
+Item --> Category : Category
+
+' Order -> Address (агрегация)
+Order o-- Address : Address
+
+' Order -> Item (агрегация, коллекция)
+Order o-- "0..*" Item : Items
+
+' Order -> OrderStatus
+Order --> OrderStatus : Status
+
+' PriorityOrder наследует Order
+PriorityOrder --|> Order
+
+' Customer -> Address (агрегация)
+Customer o-- Address : Address
+
+' Customer -> Cart (композиция/агрегация)
+Customer *-- Cart : Cart
+
+' Customer -> Discount (через IDiscount)
+Customer --> IDiscount : Discount
+
+' Cart -> Item (агрегация, коллекция)
+Cart o-- "0..*" Item : Items
+
+' Store -> Item (композиция/агрегация)
+Store *-- "0..*" Item : Items
+
+' Store -> Customer (композиция/агрегация)
+Store *-- "0..*" Customer : Customers
+
+' PointsDiscount -> Category (через Items)
+PointsDiscount ..> Category : использует в Calculate
+
+' PercentDiscount -> Category
+PercentDiscount --> Category : Category
+
+' PercentDiscount -> Item (через Items)
+PercentDiscount ..> Item : использует в Calculate
+
+' Order -> IDiscount (через DiscountAmount)
+Order ..> IDiscount : применяет скидку
+
+' IdGenerator используется в Item, Order, Customer
+Item ..> IdGenerator : static GetNextId()
+Order ..> IdGenerator : static GetNextId()
+Customer ..> IdGenerator : static GetNextId()
+
+' ValueValidator используется в Item, Address
+Item ..> ValueValidator : static AssertStringOnLength()
+Address ..> ValueValidator : static AssertStringOnLength()
+
+@enduml

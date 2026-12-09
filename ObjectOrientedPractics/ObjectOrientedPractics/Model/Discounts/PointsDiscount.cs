@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model.Discounts
 {
-    public class PointsDiscount : IDiscount
+    public class PointsDiscount : IDiscount, IComparable<PointsDiscount>
     {
         private int _points;
 
@@ -73,6 +73,15 @@ namespace ObjectOrientedPractics.Model.Discounts
 
             int earnedPoints = (int)Math.Ceiling(totalCost * 0.10);
             Points = Points + earnedPoints;
+        }
+
+
+        /// <inheritdoc/>
+        public int CompareTo(PointsDiscount other)
+        {
+            if (other is null) return 1;
+
+            return Points.CompareTo(other.Points);
         }
     }
 }

@@ -10,7 +10,7 @@ namespace ObjectOrientedPractics.Model.Orders
     /// <summary>
     /// Заказ покупателя.
     /// </summary>
-    public class Order
+    public class Order : IEquatable<Order>
     {
         private readonly int _id;
         private readonly DateTime _creationDate;
@@ -112,6 +112,34 @@ namespace ObjectOrientedPractics.Model.Orders
             _items = items;
             _status = status;
             _discountAmount = 0.0;
+        }
+
+
+        /// <inheritdoc/>
+        public bool Equals(Order other)
+        {
+            if (other is null) return false;
+            if (ReferenceEquals(this, other)) return true;
+
+            bool itemsEqual = _items == null && other._items == null
+                           || _items != null && other._items != null
+                               && _items.Count == other._items.Count
+                               && _items.SequenceEqual(other._items);
+
+            return Address.Equals(other.Address)
+                && itemsEqual
+                && Status == other.Status
+                && DiscountAmount == other.DiscountAmount;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Order);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Address, Status, DiscountAmount);
         }
     }
 }

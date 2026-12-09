@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model
 {
-    public class Address
+    public class Address : ICloneable, IEquatable<Address>
     {
         private int _index = 100000;
         private string _country;
@@ -132,6 +132,31 @@ namespace ObjectOrientedPractics.Model
             Street = street;
             Building = building;
             Apartment = apartment;
+        }
+
+
+        /// <inheritdoc/>
+        public object Clone()
+        {
+            return new Address(Index, Country, City, Street, Building, Apartment);
+        }
+
+        /// <inheritdoc/>
+        public bool Equals(Address other)
+        {
+            if (other is null) return false;
+            if (ReferenceEquals(this, other)) return true;
+            return Index == other.Index && Country == other.Country && City == other.City && Street == other.Street && Building == other.Building && Apartment == other.Apartment;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Address);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Index, Country, City, Street, Building, Apartment);
         }
     }
 }

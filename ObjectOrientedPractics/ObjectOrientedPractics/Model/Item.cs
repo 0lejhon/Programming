@@ -11,7 +11,7 @@ namespace ObjectOrientedPractics.Model
     /// <summary>
     /// Класс товара.
     /// </summary>
-    public class Item
+    public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     {
         private readonly int _id;
         private string _name;
@@ -33,7 +33,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public string Name
         {
-            get { return _name;}
+            get { return _name; }
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
@@ -50,7 +50,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public string Info
         {
-            get{ return _info;}
+            get { return _info; }
             set
             {
 
@@ -68,7 +68,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public double Cost
         {
-            get { return _cost;}
+            get { return _cost; }
             set
             {
                 if ((value < 0) || (value > 100000))
@@ -103,7 +103,7 @@ namespace ObjectOrientedPractics.Model
         /// <param name="info">Описание товара.</param>
         /// <param name="cost">Стоимость товара.</param>
         /// <param name="category">Категория товара.</param>
-        public Item( string name, string info, double cost, Category category)
+        public Item(string name, string info, double cost, Category category)
         {
             Name = name;
             Info = info;
@@ -112,6 +112,40 @@ namespace ObjectOrientedPractics.Model
             _id = IdGenerator.GetNextId();
 
             Category = category;
+        }
+
+        /// <inheritdoc/>
+        public object Clone()
+        {
+            return new Item(Name, Info, Cost, Category);
+        }
+
+        /// <inheritdoc/>
+        public bool Equals(Item other)
+        {
+            if (other is null) return false;
+
+            if (ReferenceEquals(this, other)) return true;
+
+            return Name == other.Name && Info == other.Info && Cost == other.Cost && Category == other.Category;
+        }
+
+        public override bool Equals(object obj)
+        {
+                return Equals(obj as Item);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Name, Info, Cost, Category);
+        }
+
+
+        /// <inheritdoc/>
+        public int CompareTo(Item other)
+        {
+            if (other is null) return 1;
+            return Cost.CompareTo(other.Cost);
         }
     }
 }
