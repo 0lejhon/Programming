@@ -21,6 +21,21 @@ namespace ObjectOrientedPractics.Model
         private Category _category;
 
         /// <summary>
+        /// Событие, возникающее при изменении названия товара.
+        /// </summary>
+        public event EventHandler<EventArgs> NameChanged;
+
+        /// <summary>
+        /// Событие, возникающее при изменении стоимости товара.
+        /// </summary>
+        public event EventHandler<EventArgs> CostChanged;
+
+        /// <summary>
+        /// Событие, возникающее при изменении описания товара.
+        /// </summary>
+        public event EventHandler<EventArgs> InfoChanged;
+
+        /// <summary>
         /// Возвращает уникальный идентификатор товара.
         /// </summary>
         public int Id
@@ -41,7 +56,11 @@ namespace ObjectOrientedPractics.Model
 
                 ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
 
-                _name = value;
+                if (_name != value)
+                {
+                    _name = value;
+                    NameChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 
@@ -59,7 +78,11 @@ namespace ObjectOrientedPractics.Model
 
                 ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
 
-                _info = value;
+                if (_info != value)
+                {
+                    _info = value;
+                    InfoChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 
@@ -74,7 +97,11 @@ namespace ObjectOrientedPractics.Model
                 if ((value < 0) || (value > 100000))
                     throw new ArgumentException("Стоимость товара должна быть от 0 до 100 000.");
 
-                _cost = value;
+                if (_cost != value)
+                {
+                    _cost = value;
+                    CostChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 

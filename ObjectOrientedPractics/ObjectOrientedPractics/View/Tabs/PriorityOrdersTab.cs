@@ -50,7 +50,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
         }
 
-        private void UpdatePriorityOrder()
+        public void UpdatePriorityOrder()
         {
             OrdersIdTextBox.Text = _priorityOrder.Id.ToString();
             OrdersDateTextBox.Text = _priorityOrder.CreationDate.ToString();

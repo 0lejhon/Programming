@@ -31,6 +31,28 @@ namespace ObjectOrientedPractics
 
             ordersTab1.Customers = _store.Customers;
             ordersTab1.UpdateOrders();
+
+            // Подписываемся на событие изменения товаров во вкладке ItemsTab
+            itemsTab1.ItemsChanged += ItemsTab1_ItemsChanged;
+        }
+
+        /// <summary>
+        /// Обработчик события изменения товаров.
+        /// Обновляет данные во всех остальных вкладках.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
+        private void ItemsTab1_ItemsChanged(object sender, EventArgs e)
+        {
+            // Обновляем данные во вкладке корзины
+            cartsTab1.RefreshData();
+
+            // Обновляем данные во вкладке приоритетных заказов
+            _priorityOrdersTab.Items = _store.Items;
+            _priorityOrdersTab.UpdatePriorityOrder();
+
+            // Обновляем данные во вкладке заказов (товары в заказах могут измениться)
+            ordersTab1.UpdateOrders();
         }
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)

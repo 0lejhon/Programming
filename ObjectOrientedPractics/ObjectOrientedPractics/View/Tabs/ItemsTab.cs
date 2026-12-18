@@ -306,7 +306,6 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             searchText = searchText.Trim();
 
-            // 1. Фильтрация
             if (string.IsNullOrWhiteSpace(searchText) == true)
             {
                 _displayedItems = new List<Item>(_items);
@@ -319,10 +318,8 @@ namespace ObjectOrientedPractics.View.Tabs
                 });
             }
 
-            // 2. Сортировка
             SortDisplayedItems(_currentSortMode);
 
-            // 3. Обновление ListBox
             RefreshItemsListBox();
         }
 
@@ -386,7 +383,6 @@ namespace ObjectOrientedPractics.View.Tabs
                 ItemsListBox.Items.Add(_displayedItems[i]);
             }
 
-            // Восстановление выбора через IndexOf
             if (selectedItem != null)
             {
                 int newIndex = _displayedItems.IndexOf(selectedItem);

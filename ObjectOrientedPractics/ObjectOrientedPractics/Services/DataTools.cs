@@ -7,12 +7,9 @@ namespace ObjectOrientedPractics.Services
 {
     public static class DataTools
     {
-        // ==================== ДЕЛЕГАТЫ (явное объявление) ====================
 
         public delegate bool ItemFilterPredicate(Item item);
         public delegate bool ItemSortComparison(Item first, Item second);
-
-        // ==================== КРИТЕРИИ ФИЛЬТРАЦИИ ====================
 
         public static bool IsCostAbove5000(Item item)
         {
@@ -48,7 +45,6 @@ namespace ObjectOrientedPractics.Services
             return result;
         }
 
-        // ==================== МЕТОД ФИЛЬТРАЦИИ ====================
 
         public static List<Item> Filter(List<Item> items, ItemFilterPredicate predicate)
         {
@@ -65,21 +61,6 @@ namespace ObjectOrientedPractics.Services
             }
             return result;
         }
-
-        // Устаревшие методы для совместимости
-        [System.Obsolete("Используйте Filter(items, IsCostAbove5000)")]
-        public static List<Item> FilterByCostAbove5000(List<Item> items)
-        {
-            return Filter(items, IsCostAbove5000);
-        }
-
-        [System.Obsolete("Используйте Filter с анонимным методом")]
-        public static List<Item> FilterByCategory(List<Item> items, Category category)
-        {
-            return Filter(items, delegate (Item item) { return IsCategory(item, category); });
-        }
-
-        // ==================== КРИТЕРИИ СОРТИРОВКИ ====================
 
         public static bool CompareByNameAsc(Item first, Item second)
         {
@@ -111,8 +92,6 @@ namespace ObjectOrientedPractics.Services
             }
             return result;
         }
-
-        // ==================== МЕТОД СОРТИРОВКИ ====================
 
         public static void Sort(List<Item> items, ItemSortComparison comparison)
         {
