@@ -21,21 +21,6 @@ namespace ObjectOrientedPractics.Model
         private Category _category;
 
         /// <summary>
-        /// Событие, возникающее при изменении названия товара.
-        /// </summary>
-        public event EventHandler<EventArgs> NameChanged;
-
-        /// <summary>
-        /// Событие, возникающее при изменении стоимости товара.
-        /// </summary>
-        public event EventHandler<EventArgs> CostChanged;
-
-        /// <summary>
-        /// Событие, возникающее при изменении описания товара.
-        /// </summary>
-        public event EventHandler<EventArgs> InfoChanged;
-
-        /// <summary>
         /// Возвращает уникальный идентификатор товара.
         /// </summary>
         public int Id
