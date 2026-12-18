@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             ItemsGroupBox = new GroupBox();
+            SortComboBox = new ComboBox();
+            label7 = new Label();
+            SearchTextBox = new TextBox();
+            label6 = new Label();
             ItemsRemoveBtn = new Button();
             ItemsAddBtn = new Button();
             ItemsListBox = new ListBox();
@@ -50,6 +54,10 @@
             // ItemsGroupBox
             // 
             ItemsGroupBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            ItemsGroupBox.Controls.Add(SortComboBox);
+            ItemsGroupBox.Controls.Add(label7);
+            ItemsGroupBox.Controls.Add(SearchTextBox);
+            ItemsGroupBox.Controls.Add(label6);
             ItemsGroupBox.Controls.Add(ItemsRemoveBtn);
             ItemsGroupBox.Controls.Add(ItemsAddBtn);
             ItemsGroupBox.Controls.Add(ItemsListBox);
@@ -59,6 +67,41 @@
             ItemsGroupBox.TabIndex = 0;
             ItemsGroupBox.TabStop = false;
             ItemsGroupBox.Text = "Items";
+            // 
+            // SortComboBox
+            // 
+            SortComboBox.FormattingEnabled = true;
+            SortComboBox.Location = new Point(111, 612);
+            SortComboBox.Name = "SortComboBox";
+            SortComboBox.Size = new Size(333, 28);
+            SortComboBox.TabIndex = 6;
+            SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(33, 615);
+            label7.Name = "label7";
+            label7.Size = new Size(70, 20);
+            label7.TabIndex = 5;
+            label7.Text = "Order by:";
+            // 
+            // SearchTextBox
+            // 
+            SearchTextBox.Location = new Point(79, 42);
+            SearchTextBox.Name = "SearchTextBox";
+            SearchTextBox.Size = new Size(365, 27);
+            SearchTextBox.TabIndex = 4;
+            SearchTextBox.TextChanged += SearchTextBox_TextChanged;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(33, 45);
+            label6.Name = "label6";
+            label6.Size = new Size(40, 20);
+            label6.TabIndex = 3;
+            label6.Text = "Find:";
             // 
             // ItemsRemoveBtn
             // 
@@ -86,9 +129,9 @@
             // 
             ItemsListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             ItemsListBox.FormattingEnabled = true;
-            ItemsListBox.Location = new Point(6, 26);
+            ItemsListBox.Location = new Point(6, 86);
             ItemsListBox.Name = "ItemsListBox";
-            ItemsListBox.Size = new Size(438, 624);
+            ItemsListBox.Size = new Size(438, 504);
             ItemsListBox.TabIndex = 0;
             ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
             // 
@@ -216,6 +259,7 @@
             Name = "ItemsTab";
             Size = new Size(860, 741);
             ItemsGroupBox.ResumeLayout(false);
+            ItemsGroupBox.PerformLayout();
             SelectedItemGroupBox.ResumeLayout(false);
             SelectedItemGroupBox.PerformLayout();
             ResumeLayout(false);
@@ -238,5 +282,9 @@
         private TextBox NameTextBox;
         private Label label5;
         private ComboBox CategoryComboBox;
+        private Label label6;
+        private TextBox SearchTextBox;
+        private Label label7;
+        private ComboBox SortComboBox;
     }
 }

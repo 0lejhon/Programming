@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums; 
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,8 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ObjectOrientedPractics.Model;
-using ObjectOrientedPractics.Model.Enums; 
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -22,12 +23,29 @@ namespace ObjectOrientedPractics.View.Tabs
             InitializeComponent();
 
             CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+
+            SearchTextBox.TextChanged += new EventHandler(SearchTextBox_TextChanged);
+
+            SortComboBox.Items.AddRange(new object[]
+            {
+                "По имени (А-Я)",
+                "По цене (возр.)",
+                "По цене (убыв.)"
+            });
+            SortComboBox.SelectedIndex = 0;
+            SortComboBox.SelectedIndexChanged += new EventHandler(SortComboBox_SelectedIndexChanged);
+
+            _currentSortMode = "ByName";
         }
 
         /// <summary>
         /// Хранит список товаров.
         /// </summary>
         private List<Item> _items = new();
+        private List<Item> _displayedItems = new();
+        private string _currentSortMode = "ByName";
 
         public List<Item> Items
         {
@@ -39,10 +57,14 @@ namespace ObjectOrientedPractics.View.Tabs
                 else
                     _items = value;
 
-                    ItemsListBox.Items.Clear();
+                ItemsListBox.Items.Clear();
 
                 foreach (Item item in _items)
                     ItemsListBox.Items.Add(item);
+
+                SearchTextBox.Text = "";
+                _displayedItems = new List<Item>(_items);
+                RefreshItemsListBox();
             }
         }
 
@@ -58,6 +80,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 Item item = new Item("Новый товар", "Описание товара", 0, Category.Electronics);
 
                 _items.Add(item);
+                _displayedItems.Add(item);
                 ItemsListBox.Items.Add(item);
 
                 ItemsListBox.SelectedItem = item;
@@ -86,7 +109,6 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.Text = item.Name;
             InfoTextBox.Text = item.Info;
             CostTextBox.Text = item.Cost.ToString();
-
             CategoryComboBox.SelectedItem = item.Category;
         }
 
@@ -198,6 +220,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
 
             _items.Remove(item);
+            _displayedItems.Remove(item);
             ItemsListBox.Items.Remove(item);
 
             IDTextBox.Clear();
@@ -264,9 +287,114 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(ItemsListBox.SelectedItem is Item item &&
+            if (ItemsListBox.SelectedItem is Item item &&
                 CategoryComboBox.SelectedItem is Category category)
                 item.Category = category;
+        }
+
+        private void SearchTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilterAndSort();
+        }
+
+        private void ApplyFilterAndSort()
+        {
+            string searchText = SearchTextBox.Text;
+            if (searchText == null)
+            {
+                searchText = "";
+            }
+            searchText = searchText.Trim();
+
+            // 1. Фильтрация
+            if (string.IsNullOrWhiteSpace(searchText) == true)
+            {
+                _displayedItems = new List<Item>(_items);
+            }
+            else
+            {
+                _displayedItems = DataTools.Filter(_items, delegate (Item item)
+                {
+                    return DataTools.NameContains(item, searchText);
+                });
+            }
+
+            // 2. Сортировка
+            SortDisplayedItems(_currentSortMode);
+
+            // 3. Обновление ListBox
+            RefreshItemsListBox();
+        }
+
+        private void SortComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = SortComboBox.SelectedIndex;
+            if (index == 0)
+            {
+                _currentSortMode = "ByName";
+            }
+            else if (index == 1)
+            {
+                _currentSortMode = "ByCostAsc";
+            }
+            else if (index == 2)
+            {
+                _currentSortMode = "ByCostDesc";
+            }
+
+            ApplyFilterAndSort();
+        }
+
+        private void SortDisplayedItems(string sortMode)
+        {
+            DataTools.ItemSortComparison comparison = null;
+
+            if (sortMode == "ByName")
+            {
+                comparison = new DataTools.ItemSortComparison(DataTools.CompareByNameAsc);
+            }
+            else if (sortMode == "ByCostAsc")
+            {
+                comparison = new DataTools.ItemSortComparison(DataTools.CompareByCostAsc);
+            }
+            else if (sortMode == "ByCostDesc")
+            {
+                comparison = new DataTools.ItemSortComparison(DataTools.CompareByCostDesc);
+            }
+            else
+            {
+                comparison = new DataTools.ItemSortComparison(DataTools.CompareByNameAsc);
+            }
+
+            DataTools.Sort(_displayedItems, comparison);
+        }
+
+        private void RefreshItemsListBox()
+        {
+            int selectedIndex = ItemsListBox.SelectedIndex;
+            Item selectedItem = null;
+
+            if (selectedIndex >= 0 && selectedIndex < _displayedItems.Count)
+            {
+                selectedItem = _displayedItems[selectedIndex];
+            }
+
+            ItemsListBox.Items.Clear();
+            int count = _displayedItems.Count;
+            for (int i = 0; i < count; i++)
+            {
+                ItemsListBox.Items.Add(_displayedItems[i]);
+            }
+
+            // Восстановление выбора через IndexOf
+            if (selectedItem != null)
+            {
+                int newIndex = _displayedItems.IndexOf(selectedItem);
+                if (newIndex >= 0)
+                {
+                    ItemsListBox.SelectedIndex = newIndex;
+                }
+            }
         }
     }
 }
