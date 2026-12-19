@@ -15,14 +15,15 @@ namespace ObjectOrientedPractics.View.Tabs
 {
     public partial class ItemsTab : UserControl
     {
+
+        public event EventHandler<EventArgs> ItemsChanged;
+
         /// <summary>
         /// Инициализирует новый экземпляр класса <see cref="ItemsTab"/>.
         /// </summary>
         public ItemsTab()
         {
             InitializeComponent();
-
-            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
 
             CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
 
@@ -36,16 +37,14 @@ namespace ObjectOrientedPractics.View.Tabs
             });
             SortComboBox.SelectedIndex = 0;
             SortComboBox.SelectedIndexChanged += new EventHandler(SortComboBox_SelectedIndexChanged);
-
-            _currentSortMode = "ByName";
         }
 
         /// <summary>
         /// Хранит список товаров.
         /// </summary>
-        private List<Item> _items = new();
-        private List<Item> _displayedItems = new();
-        private string _currentSortMode = "ByName";
+        private List<Item> _items = new List<Item>();
+        private List<Item> _displayedItems = new List<Item>();
+        private Func<List<Item>, List<Item>> _currentSorter = DataTools.SortByNameAsc;
 
         public List<Item> Items
         {
@@ -53,18 +52,16 @@ namespace ObjectOrientedPractics.View.Tabs
             set
             {
                 if (value == null)
+                {
                     _items = new List<Item>();
+                }
                 else
+                {
                     _items = value;
-
-                ItemsListBox.Items.Clear();
-
-                foreach (Item item in _items)
-                    ItemsListBox.Items.Add(item);
+                }
 
                 SearchTextBox.Text = "";
-                _displayedItems = new List<Item>(_items);
-                RefreshItemsListBox();
+                ApplyFilterAndSort(null);
             }
         }
 
@@ -80,10 +77,11 @@ namespace ObjectOrientedPractics.View.Tabs
                 Item item = new Item("Новый товар", "Описание товара", 0, Category.Electronics);
 
                 _items.Add(item);
-                _displayedItems.Add(item);
-                ItemsListBox.Items.Add(item);
 
-                ItemsListBox.SelectedItem = item;
+                SearchTextBox.Text = "";
+                ApplyFilterAndSort(item);
+
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch (FormatException)
             {
@@ -126,7 +124,9 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 item.Name = NameTextBox.Text;
 
-                RefreshSelectedItem();
+                ApplyFilterAndSort(item);
+
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch (ArgumentException exception)
             {
@@ -134,21 +134,6 @@ namespace ObjectOrientedPractics.View.Tabs
 
                 NameTextBox.Text = item.Name;
             }
-        }
-
-        /// <summary>
-        /// Обновляет отображение выбранного товара в списке.
-        /// </summary>
-        private void RefreshSelectedItem()
-        {
-            int selectedIndex = ItemsListBox.SelectedIndex;
-
-            if (selectedIndex < 0)
-                return;
-
-            ItemsListBox.Items.RemoveAt(selectedIndex);
-            ItemsListBox.Items.Insert(selectedIndex, _items[selectedIndex]);
-            ItemsListBox.SelectedIndex = selectedIndex;
         }
 
         /// <summary>
@@ -165,7 +150,9 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 item.Info = InfoTextBox.Text;
 
-                RefreshSelectedItem();
+                ApplyFilterAndSort(item);
+
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch (ArgumentException exception)
             {
@@ -190,7 +177,9 @@ namespace ObjectOrientedPractics.View.Tabs
 
                 item.Cost = cost;
 
-                RefreshSelectedItem();
+                ApplyFilterAndSort(item);
+
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch (FormatException)
             {
@@ -220,13 +209,14 @@ namespace ObjectOrientedPractics.View.Tabs
             }
 
             _items.Remove(item);
-            _displayedItems.Remove(item);
-            ItemsListBox.Items.Remove(item);
+            ApplyFilterAndSort(null);
 
             IDTextBox.Clear();
             NameTextBox.Clear();
             InfoTextBox.Clear();
             CostTextBox.Clear();
+
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -287,95 +277,58 @@ namespace ObjectOrientedPractics.View.Tabs
         /// <param name="e">Аргументы события.</param>
         private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ItemsListBox.SelectedItem is Item item &&
-                CategoryComboBox.SelectedItem is Category category)
-                item.Category = category;
+            if (ItemsListBox.SelectedItem is Item item && CategoryComboBox.SelectedItem is Category category)
+            {
+                if (item.Category != category)
+                {
+                    item.Category = category;
+
+                    ItemsChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
         }
 
         private void SearchTextBox_TextChanged(object sender, EventArgs e)
         {
-            ApplyFilterAndSort();
+            Item selected = ItemsListBox.SelectedItem as Item;
+            ApplyFilterAndSort(selected);
         }
 
-        private void ApplyFilterAndSort()
+        private bool MatchesSearch(Item item)
         {
-            string searchText = SearchTextBox.Text;
-            if (searchText == null)
-            {
-                searchText = "";
-            }
-            searchText = searchText.Trim();
-
-            if (string.IsNullOrWhiteSpace(searchText) == true)
-            {
-                _displayedItems = new List<Item>(_items);
-            }
-            else
-            {
-                _displayedItems = DataTools.Filter(_items, delegate (Item item)
-                {
-                    return DataTools.NameContains(item, searchText);
-                });
-            }
-
-            SortDisplayedItems(_currentSortMode);
-
-            RefreshItemsListBox();
+            string searchText = SearchTextBox.Text.Trim();
+            return DataTools.NameContains(item, searchText);
         }
 
         private void SortComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             int index = SortComboBox.SelectedIndex;
-            if (index == 0)
+            if (index == 1)
             {
-                _currentSortMode = "ByName";
-            }
-            else if (index == 1)
-            {
-                _currentSortMode = "ByCostAsc";
+                _currentSorter = DataTools.SortByCostAsc;
             }
             else if (index == 2)
             {
-                _currentSortMode = "ByCostDesc";
-            }
-
-            ApplyFilterAndSort();
-        }
-
-        private void SortDisplayedItems(string sortMode)
-        {
-            DataTools.ItemSortComparison comparison = null;
-
-            if (sortMode == "ByName")
-            {
-                comparison = new DataTools.ItemSortComparison(DataTools.CompareByNameAsc);
-            }
-            else if (sortMode == "ByCostAsc")
-            {
-                comparison = new DataTools.ItemSortComparison(DataTools.CompareByCostAsc);
-            }
-            else if (sortMode == "ByCostDesc")
-            {
-                comparison = new DataTools.ItemSortComparison(DataTools.CompareByCostDesc);
+                _currentSorter = DataTools.SortByCostDesc;
             }
             else
             {
-                comparison = new DataTools.ItemSortComparison(DataTools.CompareByNameAsc);
+                _currentSorter = DataTools.SortByNameAsc;
             }
 
-            DataTools.Sort(_displayedItems, comparison);
+            Item selected = ItemsListBox.SelectedItem as Item;
+            ApplyFilterAndSort(selected);
         }
 
-        private void RefreshItemsListBox()
+        private void ApplyFilterAndSort(Item selected)
         {
-            int selectedIndex = ItemsListBox.SelectedIndex;
-            Item selectedItem = null;
+            List<Item> filtered = DataTools.Filter(_items, MatchesSearch);
+            _displayedItems = DataTools.Sort(filtered, _currentSorter);
+            RefreshItemsListBox(selected);
+        }
 
-            if (selectedIndex >= 0 && selectedIndex < _displayedItems.Count)
-            {
-                selectedItem = _displayedItems[selectedIndex];
-            }
-
+        private void RefreshItemsListBox(Item selected)
+        {
             ItemsListBox.Items.Clear();
             int count = _displayedItems.Count;
             for (int i = 0; i < count; i++)
@@ -383,9 +336,9 @@ namespace ObjectOrientedPractics.View.Tabs
                 ItemsListBox.Items.Add(_displayedItems[i]);
             }
 
-            if (selectedItem != null)
+            if (selected != null)
             {
-                int newIndex = _displayedItems.IndexOf(selectedItem);
+                int newIndex = _displayedItems.IndexOf(selected);
                 if (newIndex >= 0)
                 {
                     ItemsListBox.SelectedIndex = newIndex;

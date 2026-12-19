@@ -130,7 +130,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
         private void OrdersStatusComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (OrdersStatusComboBox.SelectedIndex == null)
+            if (OrdersStatusComboBox.SelectedItem == null)
                 return;
 
             _priorityOrder.Status = (OrderStatus)OrdersStatusComboBox.SelectedItem;

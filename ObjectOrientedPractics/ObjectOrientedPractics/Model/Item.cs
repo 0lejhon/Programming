@@ -20,6 +20,10 @@ namespace ObjectOrientedPractics.Model
 
         private Category _category;
 
+        public event EventHandler<EventArgs> NameChanged;
+        public event EventHandler<EventArgs> CostChanged;
+        public event EventHandler<EventArgs> InfoChanged;
+
         /// <summary>
         /// Возвращает уникальный идентификатор товара.
         /// </summary>
@@ -44,6 +48,7 @@ namespace ObjectOrientedPractics.Model
                 if (_name != value)
                 {
                     _name = value;
+
                     NameChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -66,6 +71,7 @@ namespace ObjectOrientedPractics.Model
                 if (_info != value)
                 {
                     _info = value;
+
                     InfoChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -85,6 +91,7 @@ namespace ObjectOrientedPractics.Model
                 if (_cost != value)
                 {
                     _cost = value;
+
                     CostChanged?.Invoke(this, EventArgs.Empty);
                 }
             }

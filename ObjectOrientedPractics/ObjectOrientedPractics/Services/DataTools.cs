@@ -8,8 +8,62 @@ namespace ObjectOrientedPractics.Services
     public static class DataTools
     {
 
-        public delegate bool ItemFilterPredicate(Item item);
-        public delegate bool ItemSortComparison(Item first, Item second);
+        public static List<Item> Filter(List<Item> items, Func<Item, bool> predicate)
+        {
+            List<Item> result = new List<Item>();
+            int count = items.Count;
+            for (int i = 0; i < count; i++)
+            {
+                Item currentItem = items[i];
+                bool passes = predicate(currentItem);
+                if (passes == true)
+                {
+                    result.Add(currentItem);
+                }
+            }
+            return result;
+        }
+
+        public static List<Item> Sort(List<Item> items, Func<List<Item>, List<Item>> sorter)
+        {
+            List<Item> result = sorter(items);
+            return result;
+        }
+
+        public static List<Item> SortByNameAsc(List<Item> items)
+        {
+            return BubbleSort(items, CompareByNameAsc);
+        }
+
+        public static List<Item> SortByCostAsc(List<Item> items)
+        {
+            return BubbleSort(items, CompareByCostAsc);
+        }
+
+        public static List<Item> SortByCostDesc(List<Item> items)
+        {
+            return BubbleSort(items, CompareByCostDesc);
+        }
+
+        private static List<Item> BubbleSort(List<Item> items, Func<Item, Item, bool> comparison)
+        {
+            List<Item> result = new List<Item>(items);
+            int n = result.Count;
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = 1; j < n; j++)
+                {
+                    bool shouldSwap = comparison(result[j], result[j - 1]);
+                    if (shouldSwap == true)
+                    {
+                        Item temp = result[j];
+                        result[j] = result[j - 1];
+                        result[j - 1] = temp;
+                    }
+                }
+            }
+            return result;
+        }
 
         public static bool IsCostAbove5000(Item item)
         {
@@ -45,23 +99,6 @@ namespace ObjectOrientedPractics.Services
             return result;
         }
 
-
-        public static List<Item> Filter(List<Item> items, ItemFilterPredicate predicate)
-        {
-            List<Item> result = new List<Item>();
-            int count = items.Count;
-            for (int i = 0; i < count; i++)
-            {
-                Item currentItem = items[i];
-                bool passes = predicate(currentItem);
-                if (passes == true)
-                {
-                    result.Add(currentItem);
-                }
-            }
-            return result;
-        }
-
         public static bool CompareByNameAsc(Item first, Item second)
         {
             int comparison = string.Compare(first.Name, second.Name, StringComparison.OrdinalIgnoreCase);
@@ -91,24 +128,6 @@ namespace ObjectOrientedPractics.Services
                 result = true;
             }
             return result;
-        }
-
-        public static void Sort(List<Item> items, ItemSortComparison comparison)
-        {
-            int n = items.Count;
-            for (int i = 0; i < n; i++)
-            {
-                for (int j = 1; j < n; j++)
-                {
-                    bool shouldSwap = comparison(items[j], items[j - 1]);
-                    if (shouldSwap == true)
-                    {
-                        Item temp = items[j];
-                        items[j] = items[j - 1];
-                        items[j - 1] = temp;
-                    }
-                }
-            }
         }
     }
 }

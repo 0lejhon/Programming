@@ -17,9 +17,7 @@ namespace ObjectOrientedPractics.Model
         private string _building;
         private string _apartment;
 
-        /// <summary>
-        /// Событие, возникающее при изменении любого свойства адреса.
-        /// </summary>
+
         public event EventHandler<EventArgs> AddressChanged;
 
         /// <summary>
@@ -36,6 +34,7 @@ namespace ObjectOrientedPractics.Model
                 if (_index != value)
                 {
                     _index = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -53,6 +52,7 @@ namespace ObjectOrientedPractics.Model
                 if (_country != value)
                 {
                     _country = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -70,6 +70,7 @@ namespace ObjectOrientedPractics.Model
                 if (_city != value)
                 {
                     _city = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -87,6 +88,7 @@ namespace ObjectOrientedPractics.Model
                 if (_street != value)
                 {
                     _street = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -104,6 +106,7 @@ namespace ObjectOrientedPractics.Model
                 if (_building != value)
                 {
                     _building = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
@@ -121,6 +124,7 @@ namespace ObjectOrientedPractics.Model
                 if (_apartment != value)
                 {
                     _apartment = value;
+
                     AddressChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
